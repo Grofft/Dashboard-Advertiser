@@ -359,6 +359,13 @@ tfoot td{font-weight:700;border-top:1px solid var(--line);border-bottom:none;col
 .delta-badge.up{color:var(--green);background:rgba(22,163,74,.12);}
 .delta-badge.down{color:var(--red);background:rgba(239,68,68,.12);}
 .delta-badge.flat{color:var(--muted);background:rgba(255,255,255,.05);}
+.kpi-delta{margin-top:6px;min-height:20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;}
+.kpi-delta:empty{display:none;}
+.kpi-delta .vs{opacity:.85;font-size:10px;white-space:nowrap;}
+.card.kpi .delta-badge{background:rgba(255,255,255,.94);box-shadow:0 1px 2px rgba(0,0,0,.12);}
+.card.kpi .delta-badge.up{color:#15803d;}
+.card.kpi .delta-badge.down{color:#dc2626;}
+.card.kpi .delta-badge.flat{color:#475569;background:rgba(255,255,255,.8);}
 .adv-card-note{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);font-style:italic;line-height:1.5;}
 .adv-card-chart-title{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700;margin:12px 0 6px;padding-top:10px;border-top:1px solid var(--line);}
 .adv-card-chart-wrap{position:relative;height:100px;flex:1;min-width:0;}
@@ -1145,18 +1152,18 @@ details.kelola .kelola-add-row input{flex:1;min-width:0;background:var(--panel-2
 
   <div class="section-header"><h2>Ringkasan Budget</h2></div>
   <div class="grid grid-6">
-    <div class="card kpi"><div class="bar-accent" style="background:var(--green)"></div><div class="label">Total Budget (Non PPN)</div><div class="value" id="kpiBudget">Rp 0</div></div>
-    <div class="card kpi"><div class="bar-accent" style="background:var(--purple)"></div><div class="label">Total Spend + PPN</div><div class="value" id="kpiSpendPPN">Rp 0</div></div>
-    <div class="card kpi"><div class="bar-accent" style="background:var(--blue)"></div><div class="label">Total Lead Real</div><div class="value" id="kpiLeads">0</div></div>
-    <div class="card kpi"><div class="bar-accent" style="background:var(--purple)"></div><div class="label">% Lead Real</div><div class="value" id="kpiPctLeadReal">0%</div><div class="muted-note" id="kpiPctLeadRealNote" style="margin-top:4px;color:inherit;opacity:.85;">Lead Real ÷ Lead OO</div></div>
-    <div class="card kpi"><div class="bar-accent" style="background:#FF9F6B"></div><div class="label">CPL Real</div><div class="value" id="kpiCPLReal">Rp 0</div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--green)"></div><div class="label">Total Budget (Non PPN)</div><div class="value" id="kpiBudget">Rp 0</div><div class="kpi-delta" id="kpiBudgetDelta"></div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--purple)"></div><div class="label">Total Spend + PPN</div><div class="value" id="kpiSpendPPN">Rp 0</div><div class="kpi-delta" id="kpiSpendPPNDelta"></div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--blue)"></div><div class="label">Total Lead Real</div><div class="value" id="kpiLeads">0</div><div class="kpi-delta" id="kpiLeadsDelta"></div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--purple)"></div><div class="label">% Lead Real</div><div class="value" id="kpiPctLeadReal">0%</div><div class="kpi-delta" id="kpiPctLeadRealDelta"></div><div class="muted-note" id="kpiPctLeadRealNote" style="margin-top:4px;color:inherit;opacity:.85;">Lead Real ÷ Lead OO</div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:#FF9F6B"></div><div class="label">CPL Real</div><div class="value" id="kpiCPLReal">Rp 0</div><div class="kpi-delta" id="kpiCPLRealDelta"></div></div>
     <div class="card kpi"><div class="bar-accent" style="background:var(--yellow)"></div><div class="label">Jumlah Akun Aktif</div><div class="value" id="kpiAccCount">0</div></div>
   </div>
   <div class="grid grid-4" id="ovRoasKpis" style="margin-top:14px;">
-    <div class="card kpi"><div class="bar-accent" style="background:var(--blue)"></div><div class="label">Total Omzet (CS + CRM + CS DL)</div><div class="value" id="kpiOmzetTotal">Rp 0</div></div>
-    <div class="card kpi"><div class="bar-accent" style="background:var(--green)"></div><div class="label">ROAS CS</div><div class="value" id="kpiRoasCs">-</div><div class="muted-note" id="kpiRoasCsNote" style="margin-top:4px;color:inherit;opacity:.85;">Omzet CS ÷ Spend + PPN</div></div>
-    <div class="card kpi"><div class="bar-accent" style="background:var(--yellow)"></div><div class="label">ROAS Gabungan (CS + CRM + CS DL)</div><div class="value" id="kpiRoasTotal">-</div><div class="muted-note" id="kpiRoasTotalNote" style="margin-top:4px;color:inherit;opacity:.85;">(Omzet CS + CRM + CS DL) ÷ Spend + PPN</div></div>
-    <div class="card kpi"><div class="bar-accent" style="background:#FF9F6B"></div><div class="label">Cost / Closing</div><div class="value" id="kpiCostClosing">-</div><div class="muted-note" id="ovRoasKpiNote" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--blue)"></div><div class="label">Total Omzet (CS + CRM + CS DL)</div><div class="value" id="kpiOmzetTotal">Rp 0</div><div class="kpi-delta" id="kpiOmzetTotalDelta"></div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--green)"></div><div class="label">ROAS CS</div><div class="value" id="kpiRoasCs">-</div><div class="kpi-delta" id="kpiRoasCsDelta"></div><div class="muted-note" id="kpiRoasCsNote" style="margin-top:4px;color:inherit;opacity:.85;">Omzet CS ÷ Spend + PPN</div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--yellow)"></div><div class="label">ROAS Gabungan (CS + CRM + CS DL)</div><div class="value" id="kpiRoasTotal">-</div><div class="kpi-delta" id="kpiRoasTotalDelta"></div><div class="muted-note" id="kpiRoasTotalNote" style="margin-top:4px;color:inherit;opacity:.85;">(Omzet CS + CRM + CS DL) ÷ Spend + PPN</div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:#FF9F6B"></div><div class="label">Cost / Closing</div><div class="value" id="kpiCostClosing">-</div><div class="kpi-delta" id="kpiCostClosingDelta"></div><div class="muted-note" id="ovRoasKpiNote" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
   </div>
   <div class="chart-card" style="margin-top:16px;">
     <div class="panel-title">Grafik Performa Advertiser</div>
@@ -3820,6 +3827,34 @@ function render(){
   const totalCPLReal = totalLeadsReal>0 ? totalBudgetAll/totalLeadsReal : 0;
   document.getElementById('kpiCPLReal').textContent = rupiah(totalCPLReal);
   document.getElementById('kpiCPLReal').title = anyPartialCpl ? 'CPL dihitung dari budget SEMUA akun advertiser (lead tidak bisa dipisah per akun), bukan hanya akun yang dicentang.' : '';
+
+
+  /* ---- Badge naik/turun KPI Ringkasan Budget vs periode sebelumnya (panjang sama, tepat sebelum periode terpilih) ---- */
+  try{
+    const _pr=prevRange, _sum=(arr,k)=>arr.reduce((t,x)=>t+(Number(x[k])||0),0);
+    const pBud=accs.reduce((t,a)=>t+sumIn(a.budgetSeries,_pr),0), pSp=accs.reduce((t,a)=>t+sumIn(a.spendSeries,_pr),0);
+    const pLR=advRows.reduce((t,r)=>t+r.prev.real,0), pLO=advRows.reduce((t,r)=>t+r.prev.oo,0);
+    const pBA=advRows.reduce((t,r)=>t+advBudgetAllAccounts(r.adv,_pr),0);
+    const pCpl=pLR>0?pBA/pLR:0;
+    const pcs=CS_DATA.filter(x=>csRowInRange(x.tanggal,_pr)), pcr=CRM_DATA.filter(x=>csRowInRange(x.tanggal,_pr)), pdl=CSDL_DATA.filter(x=>csRowInRange(x.tanggal,_pr));
+    const pOc=_sum(pcs,'omzet'), pOr=_sum(pcr,'omzet'), pOd=_sum(pdl,'omzet'), pCl=_sum(pcs,'hasilClosing')+_sum(pcr,'closing');
+    const cs=CS_DATA.filter(x=>csRowInRange(x.tanggal,range)), cr=CRM_DATA.filter(x=>csRowInRange(x.tanggal,range)), dl=CSDL_DATA.filter(x=>csRowInRange(x.tanggal,range));
+    const cOc=_sum(cs,'omzet'), cOr=_sum(cr,'omzet'), cOd=_sum(dl,'omzet'), cCl=_sum(cs,'hasilClosing')+_sum(cr,'closing');
+    const roas=(o,sp)=>sp>0?o/sp:0, cpc=(sp,c)=>c>0?sp/c:0;
+    const vs='<span class="vs">vs periode lalu</span>';
+    const ppBadge=(c,p)=>{ if(!(totalLeadsOO>0)||!(pLO>0)) return ''; const d=c-p; if(Math.abs(d)<0.05) return '<span class="delta-badge flat">▬ 0 pp</span>';
+      return '<span class="delta-badge '+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(d).toFixed(1).replace('.',',')+' pp</span>'; };
+    const setD=(id,h)=>{ const e=document.getElementById(id+'Delta'); if(!e) return; e.innerHTML=h?h+vs:''; e.title='Pembanding: '+fmtDateID(_pr[0])+' - '+fmtDateID(_pr[1]); };
+    setD('kpiBudget',deltaBadge(totalBudget,pBud));
+    setD('kpiSpendPPN',deltaBadge(totalSpend,pSp));
+    setD('kpiLeads',deltaBadge(totalLeadsReal,pLR));
+    setD('kpiPctLeadReal',ppBadge(totalLeadsOO>0?totalLeadsReal/totalLeadsOO*100:0, pLO>0?pLR/pLO*100:0));
+    setD('kpiCPLReal',(totalCPLReal>0&&pCpl>0)?deltaBadge(totalCPLReal,pCpl,true):'');
+    setD('kpiOmzetTotal',deltaBadge(cOc+cOr+cOd,pOc+pOr+pOd));
+    setD('kpiRoasCs',(totalSpend>0&&pSp>0)?deltaBadge(roas(cOc,totalSpend),roas(pOc,pSp)):'');
+    setD('kpiRoasTotal',(totalSpend>0&&pSp>0)?deltaBadge(roas(cOc+cOr+cOd,totalSpend),roas(pOc+pOr+pOd,pSp)):'');
+    setD('kpiCostClosing',(cCl>0&&pCl>0&&totalSpend>0&&pSp>0)?deltaBadge(cpc(totalSpend,cCl),cpc(pSp,pCl),true):'');
+  }catch(e){ console.warn('Badge KPI overview:',e); }
 
   if(document.getElementById('laporanTable')) renderLaporanPage(advRows, totalBudget, totalSpend, totalLeadsReal, totalCPLReal, range);
 
