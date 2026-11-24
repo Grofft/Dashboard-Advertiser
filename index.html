@@ -1332,6 +1332,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     <div class="kelola-add-row"><input type="text" id="brNewName" placeholder="Nama brand, cth: Brand A"><button class="btn" id="brAdd">+ Tambah Brand</button></div>
     <div class="muted-note" style="margin-top:8px;">Brand dipilih di form Input CS dan Input CRM. Akun iklan tidak perlu dipilih: otomatis mengikuti advertiser yang dipilih di brand, jadi spend langsung dihitung per brand.</div>
   </div>
+  <div id="brTabs"></div><div id="brView"></div>
   <div id="brSummary"></div>
   <div id="brCards"></div>
 </div><!-- /page-brand -->
@@ -10507,7 +10508,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
     let h=BR.length?'<div class="br-tools"><input id="brFind" class="br-find" type="search" placeholder="Cari brand..." value="'+E(QUERY)+'" aria-label="Cari brand"><div><button class="br-lnk" data-foldall="1">Ciutkan semua</button><button class="br-lnk" data-foldall="0">Buka semua</button></div></div>'+BR.map(b=>card(b)).join(''):'<div class="br-empty">Belum ada brand. Tambahkan di atas, lalu atur advertiser, CS, dan CRM-nya (akun iklan mengikuti advertiser).</div>';
     const loose={name:null,accounts:[]};
     if(BR.length && stats(loose).n>0) h+=card(loose,true);
-    root.innerHTML=h; applyFind();
+    root.innerHTML=h; applyFind(); if(window.brandViewRender) window.brandViewRender();
   }
   function applyFind(){ const q=QUERY.trim().toLowerCase(); document.querySelectorAll('#brCards .br-card').forEach(c=>c.classList.toggle('br-hide',!!q&&!c.dataset.bc.toLowerCase().includes(q))); }
   document.getElementById('brAdd').addEventListener('click',()=>{
@@ -10719,7 +10720,184 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
   });
   document.getElementById('globalBrand').addEventListener('change',e=>{ FB=e.target.value; if(typeof window.render==='function') window.render(); renderBrands(); });
   window.render_global=function(){ if(typeof window.render==='function') window.render(); };
+  window.brandX={get BR(){return BR;},get LB(){return LB;},stats,accsOf,brandSeries,av};
   renderBrands();
+})();
+</script>
+<style>
+.bx-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px;scrollbar-width:thin}
+.bx-t{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bx-t:hover{color:var(--text);background:var(--panel-2)}.bx-t.on{background:var(--accent-dim);color:#EAFFF2;border-color:var(--accent)}
+.bx-dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.bx-dot.good{background:var(--good,#3ddc84)}.bx-dot.bad{background:var(--bad,#f0566c)}
+.bx-sub{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:12px 0 14px;overflow-x:auto}
+.bx-s{padding:9px 14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.bx-s:hover{color:var(--text)}.bx-s.on{color:var(--accent);border-color:var(--accent)}
+.bx-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bx-hd h2{margin:0;font-size:20px}
+.bx-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel-2);font-size:11.5px;color:var(--muted)}
+.bx-chip.good{color:var(--good,#3ddc84);border-color:currentColor}.bx-chip.bad{color:var(--bad,#f0566c);border-color:currentColor}
+.bx-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));margin-top:14px}
+.bx-ins{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bx-ins li{padding:10px 12px;border-radius:9px;background:var(--panel-2);border-left:3px solid var(--muted);font-size:13px;line-height:1.5}
+.bx-ins li.good{border-color:var(--good,#3ddc84)}.bx-ins li.bad{border-color:var(--bad,#f0566c)}.bx-ins li.warn{border-color:#fbbf24}
+.bx-mets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.bx-m{padding:5px 11px;border-radius:99px;border:1px solid var(--line);font-size:12px;cursor:pointer;color:var(--muted);background:var(--panel-2)}
+.bx-m.on{color:#fff;border-color:transparent}
+.bx-bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}.bx-bar>span:first-child{width:130px;flex-shrink:0;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx-bar i{flex:1;height:10px;border-radius:5px;background:var(--panel-2);overflow:hidden;display:block}.bx-bar u{display:block;height:100%;background:var(--accent);border-radius:5px}
+.bx-bar b{min-width:92px;text-align:right}
+.bx-mini{cursor:pointer;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .15s,border-color .15s}
+.bx-mini:hover{transform:translateY(-2px);border-color:var(--accent)}.bx-mini h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.bx-mini div{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:2px 0}.bx-mini div b{color:var(--text)}
+.bx-tbl th[data-sk]{cursor:pointer;user-select:none}.bx-tbl th.sorted{color:var(--accent)}
+.bx-empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+#page-brand[data-bx="set"] .br-card .br-head,#page-brand[data-bx="set"] .br-card .br-hero,#page-brand[data-bx="set"] .br-card .br-team,#page-brand[data-bx="set"] .br-card .br-tabs,#page-brand[data-bx="set"] .br-card .br-pane,#page-brand[data-bx="set"] .br-tools{display:none!important}
+</style>
+<script>
+/* ===== PER BRAND v2: tab per brand, isi selengkap Overview (KPI + delta, tren interaktif, funnel, insight, detail Iklan/CS/CRM) ===== */
+(function(){
+  const X=()=>window.brandX, $=id=>document.getElementById(id), E=s=>escapeHtml(String(s));
+  const V={tab:'all',sub:'ring',met:new Set(['omzet','spend']),sort:{}}; let CH=null;
+  const sm=(a,k)=>a.reduce((t,r)=>t+(+r[k]||0),0), fx=v=>v==null?'-':v.toFixed(2).replace('.',',')+'x';
+  const rt=(o,s)=>s>0?o/s:null, pc=(a,b)=>b>0?a/b*100:null;
+  const cls=r=>r==null?'':(r<ROAS_GABUNGAN_KPI?'bad':'good');
+  const rows=(a,b,rg)=>a.filter(r=>r.brand===b.name&&csRowInRange(r.tanggal,rg));
+  const K=(l,v,d,c)=>'<div class="br-k '+(c||'')+'"><span>'+l+'</span><b>'+v+'</b>'+(d||'')+'</div>';
+  const MET={omzet:{l:'Omzet',t:'bar',a:'y',c:'#22c55e'},spend:{l:'Spend + PPN',t:'bar',a:'y',c:'#a78bfa'},closing:{l:'Closing',t:'line',a:'y1',c:'#38bdf8'},real:{l:'Lead Real',t:'line',a:'y1',c:'#fbbf24'},roas:{l:'ROAS Total',t:'line',a:'y2',c:'#fb923c'}};
+
+  function agg(b,rg){
+    const [s,e]=indicesForRange(rg), n=Math.max(0,e-s+1), z=()=>Array(n).fill(0), pos={};
+    const D={lbl:[],spend:z(),omzet:z(),closing:z(),real:z()};
+    for(let i=s;i<=e;i++){ pos[fmtISO(ALL_DATES[i])]=i-s; D.lbl.push(ALL_DATES[i].toLocaleDateString('id-ID',{day:'2-digit',month:'short'})); }
+    X().accsOf(b).forEach(a=>{ const ser=X().brandSeries(b,a,a.spendSeries); for(let i=s;i<=e;i++) D.spend[i-s]+=ser[i]||0; });
+    const add=(arr,o,c,r)=>arr.forEach(x=>{ const p=pos[x.tanggal]; if(p==null) return; D.omzet[p]+=+x[o]||0; if(c) D.closing[p]+=+x[c]||0; if(r) D.real[p]+=+x[r]||0; });
+    add(rows(CS_DATA,b,rg),'omzet','hasilClosing','leadReal'); add(rows(CRM_DATA,b,rg),'omzet','closing'); add(rows(CSDL_DATA,b,rg),'omzet');
+    return D;
+  }
+  const derive=x=>{ const tot=x.omzet+x.cOmzet+x.dlO, cl=x.closing+x.cClosing; return {tot,cl,roas:rt(tot,x.spend),roasCs:rt(x.omzet,x.spend),cpc:(x.spend>0&&cl>0)?x.spend/cl:null,cpl:(x.spend>0&&x.adReal>0)?x.spend/x.adReal:null,rate:pc(x.closing,x.real),pReal:pc(x.real,x.oo)}; };
+  const dl=(c,p,inv)=> typeof deltaBadge==='function'? deltaBadge(c||0,p||0,inv):'';
+
+  /* tabel generik: klik judul kolom untuk urut */
+  function tbl(id,cols,data,foot){
+    const st=V.sort[id]; if(st) data=data.slice().sort((p,q)=>st.d*((p[st.k]??-1e18)-(q[st.k]??-1e18)));
+    return '<div class="table-scroll"><table class="bx-tbl" data-t="'+id+'"><thead><tr>'+cols.map(c=>'<th '+(c.s?'data-sk="'+c.k+'" class="'+(st&&st.k===c.k?'sorted':'')+'"':'')+'>'+c.l+(c.s?(st&&st.k===c.k?(st.d>0?' ▲':' ▼'):' ↕'):'')+'</th>').join('')+'</tr></thead><tbody>'
+     +(data.length?data.map(r=>'<tr>'+cols.map(c=>'<td>'+(c.f?c.f(r):r[c.k])+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+cols.length+'" class="muted-note">Belum ada data pada periode ini.</td></tr>')+'</tbody>'+(foot||'')+'</table></div>';
+  }
+  const bars=(items,fmt,color)=>{ const mx=Math.max(1,...items.map(i=>i.v)); return items.length?items.map(i=>'<div class="bx-bar"><span title="'+E(i.l)+'">'+E(i.l)+'</span><i><u style="width:'+(i.v/mx*100)+'%;'+(color?'background:'+color:'')+'"></u></i><b>'+fmt(i.v)+'</b></div>').join(''):'<div class="muted-note">Belum ada data.</div>'; };
+  const pareto=(arr,b,rg)=>{ const m={}; rows(arr,b,rg).forEach(r=>{ m[r.kategori]=(m[r.kategori]||0)+(+r.jumlah||0); }); return Object.entries(m).map(([l,v])=>({l,v})).filter(i=>i.v>0).sort((a,c)=>c.v-a.v).slice(0,6); };
+
+  function insights(b,x,p,d,dp,rg){
+    const L=[], add=(c,t)=>L.push('<li class="'+c+'">'+t+'</li>');
+    if(d.roas!=null){
+      add(d.roas>=ROAS_GABUNGAN_KPI?'good':'bad','ROAS Total <b>'+fx(d.roas)+'</b> '+(d.roas>=ROAS_GABUNGAN_KPI?'di atas':'di bawah')+' KPI '+ROAS_GABUNGAN_KPI.toFixed(1)+'x'+(dp.roas?(', '+(d.roas>=dp.roas?'naik':'turun')+' dari '+fx(dp.roas)+' pada periode sebelumnya'):'')+'.');
+      if(d.roas<ROAS_GABUNGAN_KPI){ const need=ROAS_GABUNGAN_KPI*x.spend-d.tot; add('warn','Butuh tambahan omzet sekitar <b>'+rupiah(need)+'</b> (atau spend turun) agar ROAS mencapai KPI.'); }
+    } else add('warn','Belum ada spend terhitung untuk brand ini. Pastikan advertiser dipilih di tab Tim &amp; Akun.');
+    if(d.cpl!=null&&dp.cpl!=null&&dp.cpl>0){ const ch=(d.cpl/dp.cpl-1)*100; if(Math.abs(ch)>=10) add(ch>0?'bad':'good','CPL Real '+(ch>0?'naik ':'turun ')+Math.abs(ch).toFixed(0)+'% menjadi '+rupiah(d.cpl)+'.'); }
+    if(d.pReal!=null&&d.pReal<70) add('bad','Hanya '+pctFmt(d.pReal)+' Lead OO yang real. Kebocoran ada di kualitas lead iklan'+(x.oo?'':'')+'.');
+    if(d.rate!=null) add(d.rate>=CS_CLOSING_RATE_KPI?'good':'bad','Closing rate CS '+pctFmt(d.rate)+' ('+(d.rate>=CS_CLOSING_RATE_KPI?'memenuhi':'di bawah')+' KPI '+CS_CLOSING_RATE_KPI+'%).');
+    const nr=pareto(CS_NOTREAL,b,rg)[0], nc=pareto(CS_NOTCLOSING,b,rg)[0];
+    if(nr) add('warn','Alasan lead tidak real terbanyak: <b>'+E(nr.l)+'</b> ('+num(nr.v)+').');
+    if(nc) add('warn','Alasan tidak closing terbanyak: <b>'+E(nc.l)+'</b> ('+num(nc.v)+').');
+    if(x.omzet+x.cOmzet+x.dlO>0){ const sh=x.cOmzet/(d.tot)*100; add('',pctFmt(sh)+' omzet berasal dari CRM, '+pctFmt(x.omzet/d.tot*100)+' dari CS.'); }
+    return L.join('')||'<li>Belum cukup data untuk insight.</li>';
+  }
+
+  function drawChart(D){
+    if(CH){ CH.destroy(); CH=null; } const cv=$('bxChart'); if(!cv||typeof Chart==='undefined') return;
+    const ds=[...V.met].filter(k=>MET[k]).map(k=>{ const m=MET[k]; const data=k==='roas'?D.omzet.map((o,i)=>D.spend[i]>0?o/D.spend[i]:null):D[k];
+      return {label:m.l,data,type:m.t,yAxisID:m.a,backgroundColor:m.c+'cc',borderColor:m.c,tension:.3,borderWidth:2,pointRadius:D.lbl.length>31?0:3,spanGaps:true,order:m.t==='bar'?2:1}; });
+    if(V.met.has('roas')) ds.push({label:'KPI ROAS',data:D.lbl.map(()=>ROAS_GABUNGAN_KPI),type:'line',yAxisID:'y2',borderColor:'#f0566c',borderDash:[6,4],pointRadius:0,borderWidth:1.5});
+    const tc=getComputedStyle(document.body).color, g='rgba(128,128,128,.15)', has=a=>ds.some(d=>d.yAxisID===a);
+    CH=new Chart(cv,{data:{labels:D.lbl,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:tc}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.dataset.yAxisID==='y'?rupiah(c.parsed.y):c.dataset.yAxisID==='y2'?fx(c.parsed.y):num(c.parsed.y))}}},
+      scales:{x:{ticks:{color:tc,maxTicksLimit:12},grid:{display:false}},y:{display:has('y'),ticks:{color:tc,callback:v=>rupiahShort(v)},grid:{color:g}},y1:{display:has('y1'),position:'right',ticks:{color:tc},grid:{display:false},beginAtZero:true},y2:{display:has('y2'),position:'right',ticks:{color:tc,callback:v=>v+'x'},grid:{display:false},beginAtZero:true}}}});
+  }
+
+  const ringkasan=(b,x,p,d,dp,D,rg)=>{
+    const fun=[['Lead OO',x.oo],['Lead Real',x.real],['Closing CS',x.closing]], top=fun[0][1]||1;
+    return '<div class="br-kpis" style="margin-top:14px">'
+      +K('Spend + PPN',rupiah(x.spend),dl(x.spend,p.spend),'hero')+K('Total Omzet',rupiah(d.tot),dl(d.tot,dp.tot),'hero')
+      +K('ROAS Total',d.roas==null?'-':'<span class="br-roas '+cls(d.roas)+'">'+fx(d.roas)+'</span>',dl(d.roas,dp.roas),'hero')+K('Cost / Closing',d.cpc?rupiah(d.cpc):'-',dl(d.cpc,dp.cpc,true),'hero')
+      +K('ROAS CS',fx(d.roasCs),dl(d.roasCs,dp.roasCs))+K('CPL Real',d.cpl?rupiah(d.cpl):'-',dl(d.cpl,dp.cpl,true))+K('Total Closing',num(d.cl),dl(d.cl,dp.cl))+K('Closing Rate CS',d.rate==null?'-':pctFmt(d.rate),dl(d.rate,dp.rate))+'</div>'
+      +'<div class="bx-g"><div class="card chart-card" style="grid-column:1/-1"><div class="panel-title">Tren Harian</div><div class="panel-desc">Pilih metrik untuk dibandingkan. Arahkan kursor ke grafik untuk detail per hari.</div><div class="bx-mets">'
+      +Object.keys(MET).map(k=>'<span class="bx-m'+(V.met.has(k)?' on':'')+'" data-met="'+k+'" style="'+(V.met.has(k)?'background:'+MET[k].c:'')+'">'+MET[k].l+'</span>').join('')+'</div><div class="chart-wrap" style="height:300px"><canvas id="bxChart"></canvas></div></div>'
+      +'<div class="card chart-card"><div class="panel-title">Insight Otomatis</div><div class="panel-desc">Dihitung dari data brand ini vs periode sebelumnya.</div><ul class="bx-ins">'+insights(b,x,p,d,dp,rg)+'</ul></div>'
+      +'<div class="card chart-card"><div class="panel-title">Funnel Lead → Closing</div><div class="panel-desc">Lead OO → Lead Real (kualitas iklan) → Closing (kerja CS).</div>'
+      +fun.map((f,i)=>'<div class="bx-bar"><span>'+f[0]+'</span><i><u style="width:'+(f[1]/top*100)+'%"></u></i><b>'+num(f[1])+(i?' ('+pctFmt(pc(f[1],fun[i-1][1]))+')':'')+'</b></div>').join('')
+      +'<div class="muted-note" style="margin-top:8px">Persen di kurung = dari tahap sebelumnya.</div></div></div>';
+  };
+
+  function iklan(b,x,rg){
+    const [s,e]=indicesForRange(rg), accs=X().accsOf(b), LB=Object.values(X().LB);
+    const accRows=accs.map(a=>{ const ser=X().brandSeries(b,a,a.spendSeries); let v=0; for(let i=s;i<=e;i++) v+=ser[i]||0; return {n:a.name,adv:a.advertiser||'-',sp:v}; });
+    const advRows=(b.advertisers||[]).map(adv=>{
+      let sp=0; accs.forEach(a=>{ const ser=X().brandSeries(b,a,a.spendSeries); for(let i=s;i<=e;i++) if(ownerAtIndex(a,i)===adv) sp+=ser[i]||0; });
+      const l=LB.filter(r=>r.adv===adv&&r.brand===b.name&&csRowInRange(r.tanggal,rg)), re=sm(l,'real'), oo=sm(l,'oo'), c=rows(CS_DATA,b,rg).filter(r=>r.advertiser===adv), om=sm(c,'omzet');
+      return {n:adv,sp,oo,re,pr:pc(re,oo),cpl:re>0?sp/re:null,cl:sm(c,'hasilClosing'),om,roas:rt(om,sp)}; });
+    return '<div class="bx-g" style="grid-template-columns:1fr"><div class="card chart-card"><div class="panel-title">Performa per Advertiser</div><div class="panel-desc">Spend, kualitas lead, dan hasil CS untuk tiap advertiser di brand ini. Klik judul kolom untuk mengurutkan.</div>'
+      +tbl('adv',[{k:'n',l:'Advertiser'},{k:'sp',l:'Spend + PPN',s:1,f:r=>rupiah(r.sp)},{k:'oo',l:'Lead OO',s:1,f:r=>num(r.oo)},{k:'re',l:'Lead Real',s:1,f:r=>num(r.re)},{k:'pr',l:'% Real',s:1,f:r=>pctFmt(r.pr)},{k:'cpl',l:'CPL Real',s:1,f:r=>r.cpl?rupiah(r.cpl):'-'},{k:'cl',l:'Closing',s:1,f:r=>num(r.cl)},{k:'om',l:'Omzet CS',s:1,f:r=>rupiah(r.om)},{k:'roas',l:'ROAS CS',s:1,f:r=>fx(r.roas)}],advRows)+'</div>'
+      +'<div class="card chart-card"><div class="panel-title">Spend per Akun Iklan</div><div class="panel-desc">Sudah memakai alokasi brand bila akun dibagi ke beberapa brand.</div>'+bars(accRows.map(a=>({l:a.n+' · '+a.adv,v:a.sp})).sort((p,q)=>q.v-p.v),rupiah)+'</div></div>';
+  }
+  function cs(b,x,rg){
+    const m={}; rows(CS_DATA,b,rg).forEach(r=>{ const o=m[r.cs]=m[r.cs]||{n:r.cs,days:new Set(),oo:0,re:0,cl:0,om:0}; o.days.add(r.tanggal); o.oo+=+r.leadOO||0; o.re+=+r.leadReal||0; o.cl+=+r.hasilClosing||0; o.om+=+r.omzet||0; });
+    const d=Object.values(m).map(o=>({...o,h:o.days.size,pr:pc(o.re,o.oo),rate:pc(o.cl,o.re),aov:o.cl>0?o.om/o.cl:null}));
+    return '<div class="bx-g" style="grid-template-columns:1fr"><div class="card chart-card"><div class="panel-title">Detail per CS</div><div class="panel-desc">Closing rate hijau bila mencapai KPI '+CS_CLOSING_RATE_KPI+'%.</div>'
+      +tbl('cs',[{k:'n',l:'CS'},{k:'h',l:'Hari Input',s:1},{k:'oo',l:'Lead OO',s:1,f:r=>num(r.oo)},{k:'re',l:'Lead Real',s:1,f:r=>num(r.re)},{k:'pr',l:'% Real',s:1,f:r=>pctFmt(r.pr)},{k:'cl',l:'Closing',s:1,f:r=>num(r.cl)},{k:'om',l:'Omzet',s:1,f:r=>rupiah(r.om)},{k:'aov',l:'Omzet / Closing',s:1,f:r=>r.aov?rupiah(r.aov):'-'},{k:'rate',l:'Closing Rate',s:1,f:r=>r.rate==null?'-':'<b style="color:var(--'+(r.rate>=CS_CLOSING_RATE_KPI?'good':'bad')+')">'+pctFmt(r.rate)+'</b>'}],d)+'</div>'
+      +'<div class="bx-g" style="margin:0"><div class="card chart-card"><div class="panel-title">Alasan Lead Tidak Real</div>'+bars(pareto(CS_NOTREAL,b,rg),num,'#f0566c')+'</div><div class="card chart-card"><div class="panel-title">Alasan Tidak Closing</div>'+bars(pareto(CS_NOTCLOSING,b,rg),num,'#fbbf24')+'</div></div></div>';
+  }
+  function crm(b,x,rg){
+    const g=(arr,keys)=>{ const m={}; rows(arr,b,rg).forEach(r=>{ const o=m[r.crm||r.cs]=m[r.crm||r.cs]||{n:r.crm||r.cs,days:new Set()}; o.days.add(r.tanggal); keys.forEach(k=>o[k]=(o[k]||0)+(+r[k]||0)); }); return Object.values(m).map(o=>({...o,h:o.days.size})); };
+    const c=g(CRM_DATA,['d0','d1','d7','d14','closing','omzet','potensial']).map(o=>{ const bc=o.d0+o.d1+o.d7+o.d14; return {...o,bc,cb:pc(o.closing,bc),aov:o.closing>0?o.omzet/o.closing:null}; });
+    const f=g(CSDL_DATA,['followup','closing','omzet']).map(o=>({...o,cr:pc(o.closing,o.followup)}));
+    return '<div class="br-kpis" style="margin-top:14px">'+K('Total Broadcast',num(x.bc))+K('Closing CRM',num(x.cClosing))+K('Omzet CRM',rupiah(x.cOmzet))+K('Potensial',num(x.cPot))+K('Follow-up DL',num(x.dlF))+K('Closing DL',num(x.dlC))+K('Omzet DL',rupiah(x.dlO))+'</div>'
+      +'<div class="bx-g" style="grid-template-columns:1fr"><div class="card chart-card"><div class="panel-title">Detail per CRM</div>'
+      +tbl('crm',[{k:'n',l:'CRM'},{k:'h',l:'Hari',s:1},{k:'d0',l:'D0',s:1,f:r=>num(r.d0)},{k:'d1',l:'D1',s:1,f:r=>num(r.d1)},{k:'d7',l:'D7',s:1,f:r=>num(r.d7)},{k:'d14',l:'D14',s:1,f:r=>num(r.d14)},{k:'closing',l:'Closing',s:1,f:r=>num(r.closing)},{k:'cb',l:'Closing / BC',s:1,f:r=>pctFmt(r.cb)},{k:'omzet',l:'Omzet',s:1,f:r=>rupiah(r.omzet)},{k:'aov',l:'Omzet / Closing',s:1,f:r=>r.aov?rupiah(r.aov):'-'},{k:'potensial',l:'Potensial',s:1,f:r=>num(r.potensial)}],c)+'</div>'
+      +'<div class="card chart-card"><div class="panel-title">Detail CS DL</div>'+tbl('dl',[{k:'n',l:'CS DL'},{k:'h',l:'Hari',s:1},{k:'followup',l:'Follow-up',s:1,f:r=>num(r.followup)},{k:'closing',l:'Closing',s:1,f:r=>num(r.closing)},{k:'cr',l:'Closing Rate',s:1,f:r=>pctFmt(r.cr)},{k:'omzet',l:'Omzet',s:1,f:r=>rupiah(r.omzet)}],f)+'</div></div>';
+  }
+
+  function allView(BR,rg){
+    const R=BR.map(b=>{ const x=X().stats(b,rg), d=derive(x); return {b,x,d}; }), T=R.reduce((t,r)=>t+r.d.tot,0), S=R.reduce((t,r)=>t+r.x.spend,0);
+    const sorted=R.slice().sort((p,q)=>(q.d.roas||-1)-(p.d.roas||-1));
+    return '<div class="bx-g" style="margin-top:0">'+R.map(({b,x,d})=>'<div class="bx-mini" data-go="'+E(b.name)+'"><h4>'+E(b.name)+'<span class="br-roas '+cls(d.roas)+'">'+fx(d.roas)+'</span></h4><div>Spend + PPN<b>'+rupiah(x.spend)+'</b></div><div>Total Omzet<b>'+rupiah(d.tot)+'</b></div><div>Closing<b>'+num(d.cl)+'</b></div><div>Cost / Closing<b>'+(d.cpc?rupiah(d.cpc):'-')+'</b></div></div>').join('')+'</div>'
+      +'<div class="bx-g"><div class="card chart-card"><div class="panel-title">Peringkat ROAS Total</div><div class="panel-desc">Hijau = mencapai KPI '+ROAS_GABUNGAN_KPI.toFixed(1)+'x.</div>'+sorted.filter(r=>r.d.roas!=null).map(r=>'<div class="bx-bar"><span>'+E(r.b.name)+'</span><i><u style="width:'+Math.min(100,r.d.roas/Math.max(...sorted.map(z=>z.d.roas||0),ROAS_GABUNGAN_KPI)*100)+'%;background:var(--'+(r.d.roas>=ROAS_GABUNGAN_KPI?'good':'bad')+')"></u></i><b>'+fx(r.d.roas)+'</b></div>').join('')+'</div>'
+      +'<div class="card chart-card"><div class="panel-title">Kontribusi Omzet</div><div class="panel-desc">Bagian tiap brand dari total omzet semua brand.</div>'+bars(R.map(r=>({l:r.b.name,v:r.d.tot})).sort((p,q)=>q.v-p.v),v=>T>0?pctFmt(v/T*100):'-')+'<div class="muted-note" style="margin-top:8px">Total spend '+rupiah(S)+' · total omzet '+rupiah(T)+'</div></div></div>';
+  }
+
+  window.brandViewRender=function(){
+    const pg=$('page-brand'); if(!pg||!pg.classList.contains('active')||!X()) return;
+    const BR=X().BR, rg=getRange(), pr=getPrevRange(rg);
+    if(V.tab!=='all'&&!BR.some(b=>b.name===V.tab)) V.tab='all';
+    const R={}; BR.forEach(b=>{ const x=X().stats(b,rg); R[b.name]={x,d:derive(x)}; });
+    $('brTabs').innerHTML='<div class="bx-tabs"><div class="bx-t'+(V.tab==='all'?' on':'')+'" data-tab="all">Perbandingan</div>'+BR.map(b=>'<div class="bx-t'+(V.tab===b.name?' on':'')+'" data-tab="'+E(b.name)+'"><span class="bx-dot '+cls(R[b.name].d.roas)+'"></span>'+E(b.name)+'</div>').join('')+'</div>';
+    const isAll=V.tab==='all', set=!isAll&&V.sub==='set';
+    pg.dataset.bx=set?'set':(isAll?'all':'det');
+    $('brSummary').style.display=isAll?'':'none'; $('brCards').style.display=set?'':'none';
+    if(set){ const cs_=[...document.querySelectorAll('#brCards .br-card')]; cs_.forEach(c=>c.classList.toggle('br-hide',c.dataset.bc!==V.tab));
+      const c=cs_.find(c=>c.dataset.bc===V.tab); if(c){ const st=c.querySelector('.br-set'); if(st&&!st.classList.contains('open')) c.querySelector('.br-setbtn').click(); } }
+    const v=$('brView'); if(CH){CH.destroy();CH=null;}
+    if(isAll){ v.innerHTML=BR.length?allView(BR,rg):''; return; }
+    if(set){ v.innerHTML=head(BR,R,rg); return; }
+    const b=BR.find(z=>z.name===V.tab), x=R[b.name].x, d=R[b.name].d, p=X().stats(b,pr), dp=derive(p), D=agg(b,rg);
+    const body=V.sub==='ring'?ringkasan(b,x,p,d,dp,D,rg):V.sub==='ik'?iklan(b,x,rg):V.sub==='cs'?cs(b,x,rg):crm(b,x,rg);
+    v.innerHTML=head(BR,R,rg)+(x.n+x.spend===0?'<div class="bx-empty">Belum ada data brand ini pada periode terpilih.</div>':body);
+    if(V.sub==='ring') drawChart(D);
+  };
+  function head(BR,R,rg){
+    const b=BR.find(z=>z.name===V.tab), r=R[b.name], rank=BR.filter(z=>R[z.name].d.roas!=null).sort((p,q)=>R[q.name].d.roas-R[p.name].d.roas).findIndex(z=>z.name===b.name)+1;
+    const T=BR.reduce((t,z)=>t+R[z.name].d.tot,0), pill=(l,a)=>'<span class="bx-chip">'+l+': '+(a.length?a.map(E).join(', '):'belum diatur')+'</span>';
+    return '<div class="card" style="padding:14px 16px"><div class="bx-hd">'+X().av(b.name)+'<h2>'+E(b.name)+'</h2>'+(rank?'<span class="bx-chip '+cls(r.d.roas)+'">ROAS #'+rank+' dari '+BR.length+' brand</span>':'')+(T>0?'<span class="bx-chip">'+pctFmt(r.d.tot/T*100)+' dari total omzet</span>':'')
+      +'<span style="flex:1"></span><span class="muted-note">'+fmtDateID(rg[0])+(+rg[0]===+rg[1]?'':' – '+fmtDateID(rg[1]))+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+pill('Advertiser',b.advertisers||[])+pill('CS',b.cs||[])+pill('CRM',b.crm||[])+'</div></div>'
+      +'<div class="bx-sub">'+[['ring','Ringkasan'],['ik','Iklan & Advertiser'],['cs','CS'],['crm','CRM & CS DL'],['set','⚙ Tim & Akun']].map(s=>'<div class="bx-s'+(V.sub===s[0]?' on':'')+'" data-sub="'+s[0]+'">'+s[1].replace('&','&amp;')+'</div>').join('')+'</div>';
+  }
+  document.addEventListener('click',ev=>{
+    const pg=$('page-brand'); if(!pg||!pg.contains(ev.target)) return; const q=s=>ev.target.closest(s); let t;
+    if(t=q('[data-tab].bx-t,[data-go]')){ V.tab=t.dataset.tab||t.dataset.go; if(t.dataset.go) V.sub='ring'; }
+    else if(t=q('.bx-s')) V.sub=t.dataset.sub;
+    else if(t=q('[data-met]')){ const k=t.dataset.met; V.met.has(k)?(V.met.size>1&&V.met.delete(k)):V.met.add(k); }
+    else if(t=q('th[data-sk]')){ const id=t.closest('table').dataset.t, k=t.dataset.sk, o=V.sort[id]; V.sort[id]=o&&o.k===k?{k,d:-o.d}:{k,d:-1}; }
+    else return;
+    window.brandViewRender();
+  });
+  window.addEventListener('keydown',ev=>{ const pg=$('page-brand'); if(!pg||!pg.classList.contains('active')||/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) return;
+    const n=['all',...X().BR.map(b=>b.name)], i=n.indexOf(V.tab); if(ev.key==='ArrowRight'&&i<n.length-1) V.tab=n[i+1]; else if(ev.key==='ArrowLeft'&&i>0) V.tab=n[i-1]; else return; window.brandViewRender(); });
 })();
 </script>
 <script>
