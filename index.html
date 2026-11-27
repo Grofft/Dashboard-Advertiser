@@ -254,6 +254,32 @@ body{background:var(--bg);color:var(--text);font-family:'Roboto',sans-serif;font
 @media(max-width:900px){.cs-input-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:560px){.cs-input-grid{grid-template-columns:1fr;}}
 
+
+/* Input CS: tata letak seperti CRM / CS DL */
+.cs-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:26px;}
+.cs-side{position:sticky;top:calc(var(--ov-top,0px) + 12px);}
+.cs-side .cs-insight-card{margin:0;}
+@media(max-width:1100px){.cs-layout{grid-template-columns:minmax(0,1fr);}.cs-side{position:static;}}
+.cs-form,.cs-side{min-width:0;}
+.cs-form{padding:16px 18px !important;}
+.cs-form .cs-input-section{margin-bottom:16px;}
+.cs-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;}
+.cs-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;}
+@media(max-width:760px){.cs-g4{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:340px){.cs-g4,.cs-g2{grid-template-columns:minmax(0,1fr);}}
+.cs-fld .target-row{margin-bottom:0;min-width:0;}
+.cs-fld .target-row input{width:100%;min-width:0;box-sizing:border-box;}
+.cs-fld .target-row label{font-size:12px;font-weight:600;color:var(--muted);}
+.cs-fld .target-row input{padding:10px 11px !important;font-size:14px !important;font-weight:600;font-variant-numeric:tabular-nums;}
+.cs-banner .cs-bn-sel{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:8px 10px;font-size:12.5px;max-width:190px;}
+details.cs-opt{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;}
+details.cs-opt>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:11px 14px;font-weight:700;font-size:13px;}
+details.cs-opt>summary::-webkit-details-marker{display:none;}
+details.cs-opt .cs-sec-ic{width:24px;height:24px;border-radius:7px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+details.cs-opt .opt-badge{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);}
+details.cs-opt .k-chev{transition:transform .15s;color:var(--muted);}
+details.cs-opt[open] .k-chev{transform:rotate(180deg);}
+.cs-opt-body{padding:0 14px 14px;}
 /* CRM form: grid rapi */
 .crm-g2{grid-template-columns:repeat(2,1fr) !important;}
 .crm-g3{grid-template-columns:repeat(3,1fr) !important;margin-bottom:14px !important;}
@@ -1205,6 +1231,10 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     <div class="card kpi"><div class="bar-accent" style="background:var(--yellow)"></div><div class="label">ROAS Gabungan (CS + CRM + CS DL)</div><div class="value" id="kpiRoasTotal">-</div><div class="kpi-delta" id="kpiRoasTotalDelta"></div><div class="muted-note" id="kpiRoasTotalNote" style="margin-top:4px;color:inherit;opacity:.85;">(Omzet CS + CRM + CS DL) ÷ Spend + PPN</div></div>
     <div class="card kpi"><div class="bar-accent" style="background:#FF9F6B"></div><div class="label">Cost / Closing</div><div class="value" id="kpiCostClosing">-</div><div class="kpi-delta" id="kpiCostClosingDelta"></div><div class="muted-note" id="ovRoasKpiNote" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
   </div>
+  <div class="grid grid-2" id="ovPayKpis" style="margin-top:14px;">
+    <div class="card kpi"><div class="bar-accent" style="background:var(--green)"></div><div class="label">% Transfer (TF) — CS + CRM</div><div class="value" id="ovTfPct">-</div><div class="muted-note" id="ovTfSub" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
+    <div class="card kpi"><div class="bar-accent" style="background:var(--accent)"></div><div class="label">Rasio Pembelian Varian</div><div class="value" id="ovVarRatio">-</div><div class="muted-note" id="ovVarSub" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
+  </div>
   <div class="chart-card" style="margin-top:16px;">
     <div class="panel-title">Grafik Performa Advertiser</div>
     <div class="panel-desc">Grafik garis per hari — satu garis per advertiser, otomatis ikut filter tanggal &amp; akun di atas. Pilih metrik yang ingin ditampilkan:</div>
@@ -1280,11 +1310,13 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       <div class="card chart-card"><div class="panel-title">Alasan Lead Tidak Real</div><div id="ovCsNotReal"></div></div>
       <div class="card chart-card"><div class="panel-title">Alasan Tidak Closing</div><div id="ovCsNotClosing"></div></div>
     </div>
+    <div class="card chart-card" id="ovCsPay"></div>
   </div>
 
   <div class="ov-pane" id="ovPane-crm" role="tabpanel">
     <div class="ov-head"><h2>Performa CRM</h2><div class="muted-note">Data CRM pada periode terpilih (ikut filter di atas). Detail input ada di halaman CRM.</div><div class="ov-actions"><button type="button" class="ov-mini" data-ovfold="collapse" title="Lipat semua kartu">Lipat semua</button><button type="button" class="ov-mini" data-ovfold="expand" title="Buka semua kartu">Buka semua</button></div></div>
     <div class="grid grid-3" id="ovCrmKpis"></div>
+    <div class="card chart-card" id="ovCrmPay" style="margin-bottom:14px;"></div>
     <div class="grid ov-2">
       <div class="card chart-card">
         <div class="panel-title">Tren Harian CRM</div>
@@ -1569,71 +1601,80 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
 
   <div class="period-btns" id="csTabs" style="margin-bottom:22px;"></div>
 
-  <div class="cs-stack">
-    <div class="account-picker compact-form cs-input-panel">
-      <h3 style="font-family:'Roboto',sans-serif;margin-bottom:6px;">📝 Input Data Harian</h3>
-      <div class="muted-note cs-panel-intro">Isi cepat per CS — pilih tanggal &amp; advertiser, masukkan angkanya, sisanya otomatis dihitung.</div>
-
-      <div class="cs-input-section">
-        <div class="cs-input-section-head"><span class="cs-sec-ic">📅</span><span class="cs-sec-title">TANGGAL &amp; ADVERTISER</span></div>
-        <div class="cs-input-grid cs-input-grid-2">
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Tanggal</label>
-            <div class="cs-date-row"><input type="date" id="csTanggal"><button type="button" class="cs-today-btn" id="btnCsToday">Hari ini</button></div>
-          </div>
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Advertiser</label><select id="csAdvertiser"></select></div>
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Brand</label><select id="csBrand" class="brSel"></select><div id="csBrandWarn" hidden style="margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--bad-bg);color:var(--red);font-size:12px;font-weight:600;line-height:1.4;">⚠ Brand belum dipilih. Data akan masuk ke “Tanpa Brand” dan tidak terhitung di rekap Per Brand.</div></div>
-        </div>
+  <div class="daterow-banner cs-banner">
+    <div class="daterow-left">
+      <span class="daterow-icon">📅</span>
+      <div>
+        <div class="daterow-label">Tanggal, advertiser &amp; brand untuk input CS</div>
+        <div class="muted-note" style="font-size:11.5px;">Isi sekali di sini, berlaku untuk semua angka di bawah</div>
       </div>
+    </div>
+    <div class="daterow-right">
+      <input type="date" id="csTanggal">
+      <button type="button" class="btn" id="btnCsToday">Hari ini</button>
+      <select id="csAdvertiser" class="cs-bn-sel" title="Advertiser"></select>
+      <select id="csBrand" class="brSel cs-bn-sel" title="Brand"></select>
+    </div>
+  </div>
+  <div id="csBrandWarn" hidden style="margin:-6px 0 14px;padding:7px 10px;border-radius:8px;background:var(--bad-bg);color:var(--red);font-size:12px;font-weight:600;line-height:1.4;">⚠ Brand belum dipilih. Data akan masuk ke “Tanpa Brand” dan tidak terhitung di rekap Per Brand.</div>
+
+  <div class="cs-layout">
+    <div class="account-picker compact-form cs-form">
+      <h3 style="font-family:'Roboto',sans-serif;font-size:13.5px;margin-bottom:10px;">📝 Input Harian per CS</h3>
 
       <div class="cs-input-section">
         <div class="cs-input-section-head"><span class="cs-sec-ic">📊</span><span class="cs-sec-title">LEAD &amp; HASIL</span></div>
-        <div class="cs-input-grid cs-input-grid-2">
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Lead OO</label><input type="number" id="csLeadOO" placeholder="Contoh: 68" step="1" inputmode="numeric"></div>
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Lead Real</label><input type="number" id="csLeadReal" placeholder="Contoh: 40" step="1" inputmode="numeric"></div>
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Hasil Closing</label><input type="number" id="csHasilClosing" placeholder="Contoh: 12" step="1" inputmode="numeric"></div>
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Omzet</label><input type="number" id="csOmzet" placeholder="Contoh: 5000000" step="1000" inputmode="numeric"></div>
+        <div class="cs-g4 cs-fld">
+          <div class="target-row" style="grid-template-columns:1fr;"><label>Lead OO</label><input type="number" id="csLeadOO" placeholder="68" step="1" inputmode="numeric"></div>
+          <div class="target-row" style="grid-template-columns:1fr;"><label>Lead Real</label><input type="number" id="csLeadReal" placeholder="40" step="1" inputmode="numeric"></div>
+          <div class="target-row" style="grid-template-columns:1fr;"><label>Hasil Closing</label><input type="number" id="csHasilClosing" placeholder="12" step="1" inputmode="numeric"></div>
+          <div class="target-row" style="grid-template-columns:1fr;"><label>Omzet (Rp)</label><input type="number" id="csOmzet" placeholder="5000000" step="1000" inputmode="numeric"></div>
         </div>
       </div>
 
       <div class="cs-input-section">
-        <div class="cs-input-section-head"><span class="cs-sec-ic">🧴</span><span class="cs-sec-title">VARIAN PRODUK &amp; PEMBAYARAN</span></div>
-        <div class="muted-note" id="csVarianLbl" style="margin-bottom:4px;font-size:11.5px;"></div>
-        <div class="muted-note" style="margin-bottom:8px;font-size:11.5px;">Jumlah botol terjual per varian. Opsional, isi yang ada saja. Kolom mengikuti Brand yang dipilih di atas.</div>
-        <div id="csVarianInputs" class="cs-rincian-grid"></div>
-        <div class="muted-note" style="margin-top:8px;font-size:11.5px;">Daftar varian diatur per brand di halaman Per Brand, lewat <b>⚙ Atur tim &amp; akun brand ini</b>. <button type="button" class="br-lnk" id="btnGoVarian" style="text-decoration:underline;">Buka halaman Per Brand</button></div>
-        <div class="muted-note" style="margin:14px 0 6px;font-size:11.5px;">Pembayaran closing (TF + COD harus sama dengan Hasil Closing)</div>
-        <div class="cs-input-grid cs-input-grid-2">
-          <div class="target-row" style="grid-template-columns:1fr;"><label>Closing TF (Transfer)</label><input type="number" id="csTransfer" placeholder="Contoh: 8" step="1" min="0" inputmode="numeric"></div>
+        <div class="cs-input-section-head"><span class="cs-sec-ic">💳</span><span class="cs-sec-title">PEMBAYARAN CLOSING</span></div>
+        <div class="cs-g2 cs-fld">
+          <div class="target-row" style="grid-template-columns:1fr;"><label>Closing TF (Transfer)</label><input type="number" id="csTransfer" placeholder="8" step="1" min="0" inputmode="numeric"></div>
           <div class="target-row" style="grid-template-columns:1fr;"><label>Closing COD</label><input type="number" id="csCod" placeholder="Otomatis = closing - TF" step="1" min="0" inputmode="numeric"></div>
         </div>
         <div class="muted-note" id="csPayNote" style="margin-top:6px;font-size:11.5px;"></div>
       </div>
 
-      <div class="cs-rincian-box">
-        <div class="cs-rincian-head">
-          <span class="cs-sec-ic">🚫</span>
-          <div><div class="cs-sec-title">Rincian Lead OO Tidak Real</div><div class="cs-sec-sub">Opsional, per kategori — isi kalau mau dicatat detail</div></div>
-        </div>
-        <div id="csNotRealInputs" class="cs-rincian-grid"></div>
-        <div class="muted-note" id="csNotRealSumNote" style="margin-top:8px;font-size:11.5px;"></div>
+      <div class="cs-input-section">
+        <div class="cs-input-section-head"><span class="cs-sec-ic">🧴</span><span class="cs-sec-title">VARIAN PRODUK (BOTOL TERJUAL)</span></div>
+        <div class="muted-note" id="csVarianLbl" style="margin-bottom:4px;font-size:11.5px;"></div>
+        <div id="csVarianInputs" class="cs-rincian-grid"></div>
+        <div class="muted-note" style="margin-top:8px;font-size:11.5px;">Opsional, isi yang ada saja. Daftar varian diatur per brand di halaman Per Brand, lewat <b>⚙ Atur tim &amp; akun brand ini</b>. <button type="button" class="br-lnk" id="btnGoVarian" style="text-decoration:underline;">Buka halaman Per Brand</button></div>
       </div>
 
-      <div class="cs-rincian-box">
-        <div class="cs-rincian-head">
-          <span class="cs-sec-ic">❌</span>
-          <div><div class="cs-sec-title">Rincian Lead Real Tidak Closing</div><div class="cs-sec-sub">Opsional, per kategori — isi kalau mau dicatat detail</div></div>
+      <details class="cs-opt">
+        <summary><span class="cs-sec-ic">🚫</span><span>Rincian Lead OO Tidak Real</span><span class="opt-badge" id="csNotRealBadge">opsional</span><span class="k-chev">▾</span></summary>
+        <div class="cs-opt-body">
+          <div id="csNotRealInputs" class="cs-rincian-grid"></div>
+          <div class="muted-note" id="csNotRealSumNote" style="margin-top:8px;font-size:11.5px;"></div>
         </div>
-        <div id="csNotClosingInputs" class="cs-rincian-grid"></div>
-        <div class="muted-note" id="csNotClosingSumNote" style="margin-top:8px;font-size:11.5px;"></div>
-      </div>
+      </details>
 
+      <details class="cs-opt">
+        <summary><span class="cs-sec-ic">❌</span><span>Rincian Lead Real Tidak Closing</span><span class="opt-badge" id="csNotClosingBadge">opsional</span><span class="k-chev">▾</span></summary>
+        <div class="cs-opt-body">
+          <div id="csNotClosingInputs" class="cs-rincian-grid"></div>
+          <div class="muted-note" id="csNotClosingSumNote" style="margin-top:8px;font-size:11.5px;"></div>
+        </div>
+      </details>
+
+      <button class="btn cs-save-btn" id="btnSaveCsInput">💾 Simpan Data CS</button>
+      <div class="muted-note" id="csInputMsg" style="margin-top:8px;"></div>
+      <div class="muted-note" style="margin-top:8px;font-size:11.5px;">⌨ Tip: tekan <b>Enter</b> untuk pindah ke kolom berikutnya, <b>Ctrl + Enter</b> untuk langsung simpan.</div>
+    </div>
+
+    <div class="cs-side">
       <div class="cs-insight-card">
         <h3 style="font-family:'Roboto',sans-serif;font-size:13.5px;margin-bottom:2px;">💡 Insight Otomatis</h3>
         <div class="muted-note" style="margin-bottom:10px;">Terhitung langsung dari angka yang sedang diisi — closing rate &amp; status vs standar KPI CS</div>
         <div id="csInsightPanel"></div>
       </div>
-      <button class="btn cs-save-btn" id="btnSaveCsInput">💾 Simpan Data CS</button>
-      <div class="muted-note" id="csInputMsg" style="margin-top:8px;"></div>
     </div>
   </div>
 </div><!-- /page-cs -->
@@ -1658,6 +1699,8 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     <div class="card kpi"><div class="bar-accent" style="background:var(--red)"></div><div class="label">Lead Tidak Real</div><div class="value" id="csKpiNotReal">0</div><div class="muted-note" id="csKpiNotRealPct" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
     <div class="card kpi"><div class="bar-accent" style="background:var(--red)"></div><div class="label">Lead Tidak Closing</div><div class="value" id="csKpiNotClosing">0</div><div class="muted-note" id="csKpiNotClosingPct" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
   </div>
+
+  <div class="chart-card" id="csPayPanel" style="margin-bottom:18px;"></div>
 
   <div class="grid grid-2" style="margin-bottom:18px;gap:14px;grid-template-columns:1fr 1fr;">
     <div class="chart-card">
@@ -1788,6 +1831,8 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       <div><span>D14</span><b id="crmKpiD14">0</b></div>
     </div>
   </div>
+
+  <div class="chart-card" id="crmPayPanel" style="margin-bottom:18px;"></div>
 
   <div class="chart-card" style="margin-bottom:18px;">
     <div class="panel-title" style="margin-bottom:10px;">💡 Insight Periode Ini</div>
@@ -1959,6 +2004,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     <div class="lap-pane active" id="lapPane-ringkasan">
       <div class="lap-print-title">📌 Ringkasan</div>
       <div id="laporanSummary" style="margin-bottom:4px;"></div>
+      <div class="chart-card" id="lapPayRingkasan" style="margin-bottom:16px;"></div>
 
       <div class="section-header"><h2>Ringkasan Closing &amp; Hasil CS</h2></div>
       <div class="muted-note" style="margin:-6px 0 12px 0;">Spending + PPN diambil dari data Akun/Advertiser, Omzet &amp; Closing dari input Hasil CS — semua advertiser digabung untuk periode ini.</div>
@@ -1973,6 +2019,8 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
         <div class="card kpi"><div class="bar-accent" style="background:var(--blue)"></div><div class="label">Closing Rate Gabungan</div><div class="value" id="gabRate">0%</div><div class="muted-note" id="gabRateNote" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
         <div class="card kpi"><div class="bar-accent" style="background:var(--red)"></div><div class="label">Total Lead Tidak Real</div><div class="value" id="gabNotReal">0</div><div class="muted-note" id="gabNotRealPct" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
         <div class="card kpi"><div class="bar-accent" style="background:var(--red)"></div><div class="label">Total Lead Tidak Closing</div><div class="value" id="gabNotClosing">0</div><div class="muted-note" id="gabNotClosingPct" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
+        <div class="card kpi"><div class="bar-accent" style="background:var(--green)"></div><div class="label">% Transfer (TF) Gabungan</div><div class="value" id="gabTfPct">-</div><div class="muted-note" id="gabTfSub" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
+        <div class="card kpi"><div class="bar-accent" style="background:var(--accent)"></div><div class="label">Rasio Pembelian Varian</div><div class="value" id="gabVarTop">-</div><div class="muted-note" id="gabVarSub" style="margin-top:4px;color:inherit;opacity:.85;"></div></div>
       </div>
 
       <div class="chart-card" style="margin-bottom:16px;padding-bottom:14px;">
@@ -2035,6 +2083,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
         </table>
       </div>
 
+      <div class="chart-card" id="lapPayCs" style="margin-bottom:16px;"></div>
       <div class="section-header"><h2>👥 Rekap per CS</h2></div>
       <div class="muted-note" style="margin:-6px 0 12px 0;">Semua advertiser pada periode ini digabung per CS. Closing Rate berwarna hijau kalau mencapai standar KPI CS (min. <span id="lapCsKpiLbl">75</span>%), merah kalau di bawahnya.</div>
       <div class="table-scroll">
@@ -2126,6 +2175,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       <div class="lap-chips laporan-noprint" id="lapCrmChips"></div>
 
       <div class="lap-kpi-grid" style="margin-bottom:16px;" id="lapCrmKpi"></div>
+      <div class="chart-card" id="lapPayCrm" style="margin-bottom:16px;"></div>
 
       <div class="chart-card" style="margin-bottom:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -3488,6 +3538,94 @@ const baseOpts=(legend)=>({
     y:{grid:{color:cssVar('--chart-grid')},ticks:{color:cssVar('--chart-tick'),font:{size:10.5}}}}
 });
 
+/* ---- Panel bersama: Rasio Pembelian (varian) & % Transfer (TF vs COD) — interaktif ---- */
+const PAY_STATE = {};
+function payVarPanel(elId, csRows, crmRows, opts){
+  const el=document.getElementById(elId); if(!el) return;
+  opts=opts||{}; csRows=csRows||[]; crmRows=crmRows||[];
+  el._pay={csRows,crmRows,opts};
+  const st = PAY_STATE[elId] || (PAY_STATE[elId]={scope:'all', sort:'tf', all:false, allVar:false});
+  const both = !opts.noCs && !opts.noCrm;
+  if(!both) st.scope = opts.noCs ? 'crm' : 'cs';
+  else if(st.scope==='cs' && opts.noCs) st.scope='all';
+  const n=v=>Number(v)||0;
+  const sum=(a,k)=>a.reduce((t,r)=>t+n(r[k]),0);
+  const useCs = st.scope!=='crm' && !opts.noCs, useCrm = st.scope!=='cs' && !opts.noCrm;
+  const cs = useCs?csRows:[], cr = useCrm?crmRows:[];
+  const tf=sum(cs,'tf')+sum(cr,'tf'), cod=sum(cs,'cod')+sum(cr,'cod'), pay=tf+cod;
+  const closing=sum(cs,'hasilClosing')+sum(cr,'closing');
+  const unk = Math.max(0, closing-pay);               // closing tanpa data TF/COD
+  const pc=(a,b)=> b>0 ? pctFmt(a/b*100) : '-';
+  // varian (selalu dari CS)
+  const vm={};
+  csRows.forEach(r=>{ const v=r.varian; if(!v||typeof v!=='object') return; Object.keys(v).forEach(k=>{ vm[k]=(vm[k]||0)+n(v[k]); }); });
+  const items=Object.entries(vm).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const vt=items.reduce((t,x)=>t+x[1],0);
+  // donut
+  const R=42, C=2*Math.PI*R, fTf = pay>0?tf/pay:0, fCod = pay>0?cod/pay:0;
+  const donut = '<div class="pv-donut" data-tf="'+pc(tf,pay)+'|TF|'+num(tf)+'" data-cod="'+pc(cod,pay)+'|COD|'+num(cod)+'">'
+    +'<svg viewBox="0 0 100 100" role="img" aria-label="Rasio TF dan COD"><circle class="pv-trk" cx="50" cy="50" r="'+R+'"/>'
+    +(pay>0?'<circle class="pv-seg tf" data-seg="tf" cx="50" cy="50" r="'+R+'" stroke-dasharray="'+(C*fTf).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="0"/>'
+    +'<circle class="pv-seg cod" data-seg="cod" cx="50" cy="50" r="'+R+'" stroke-dasharray="'+(C*fCod).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-C*fTf).toFixed(2)+'"/>':'')
+    +'</svg><div class="pv-mid"><b>'+(pay>0?pc(tf,pay):'-')+'</b><span>Transfer</span></div></div>';
+  const legend = '<div class="pv-leg"><div data-seg="tf"><i class="tf"></i><span>Transfer (TF)</span><b>'+num(tf)+'</b></div><div data-seg="cod"><i class="cod"></i><span>COD</span><b>'+num(cod)+'</b></div>'
+    +(unk>0?'<div class="pv-unk"><i></i><span>Belum diisi TF/COD</span><b>'+num(unk)+'</b></div>':'')+'</div>';
+  const chip=(l,v,sub)=>'<div class="pv-chip"><span>'+l+'</span><b>'+v+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>';
+  let chips = chip('Total Closing', num(closing), pay>0?'TF/COD terisi '+pc(pay,closing||pay):'');
+  if(both && st.scope==='all'){
+    const ct=sum(csRows,'tf'), cc=sum(csRows,'cod'), rt=sum(crmRows,'tf'), rc=sum(crmRows,'cod');
+    chips += chip('% TF CS', (ct+cc)>0?pc(ct,ct+cc):'-', 'TF '+num(ct)+' · COD '+num(cc)) + chip('% TF CRM', (rt+rc)>0?pc(rt,rt+rc):'-', 'TF '+num(rt)+' · COD '+num(rc));
+  } else chips += chip('% COD', pay>0?pc(cod,pay):'-', 'COD '+num(cod)+' dari '+num(pay));
+  if(!opts.noVar) chips += chip('Botol Terjual', num(vt), items.length?items.length+' varian · top: '+escapeHtml(items[0][0]):'Belum ada data varian');
+  // tab scope
+  const tabs = both ? '<div class="pv-tabs" role="tablist">'+[['all','Gabungan'],['cs','CS'],['crm','CRM']].map(x=>'<button type="button" role="tab" data-scope="'+x[0]+'" class="'+(st.scope===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>' : '';
+  // varian
+  const palette=['var(--accent)','var(--blue)','var(--purple)','var(--green)','var(--yellow)','var(--red)'];
+  const vLimit = st.allVar?items.length:6;
+  const vhtml = opts.noVar ? '' : '<div class="pv-box"><div class="pv-h"><b>Rasio Pembelian per Varian</b><span>'+(vt>0?num(vt)+' botol':'')+'</span></div>'
+    +(items.length ? (items.length>1?'<div class="muted-note" style="font-size:11.5px;margin:2px 0 6px;">Rasio: '+items.slice(0,vLimit).map(x=>escapeHtml(x[0])).join(' : ')+' = <b>'+ratioFmt(items.slice(0,vLimit).map(x=>x[1]))+'</b></div>':'')+items.slice(0,vLimit).map((x,i)=>'<div class="pv-row" title="'+escapeHtml(x[0])+': '+num(x[1])+' botol ('+pctFmt(x[1]/vt*100)+')"><div class="pv-nm">'+escapeHtml(x[0])+'</div><div class="pv-bar"><i style="width:'+(x[1]/items[0][1]*100).toFixed(1)+'%;background:'+palette[i%palette.length]+'"></i></div><div class="pv-val"><b>'+pctFmt(x[1]/vt*100)+'</b><span>'+num(x[1])+'</span></div></div>').join('')
+      +(items.length>6?'<button type="button" class="pv-more" data-act="allvar">'+(st.allVar?'Tampilkan ringkas':'Lihat semua ('+items.length+' varian)')+'</button>':'')
+      : '<div class="muted-note">Belum ada data varian pada periode ini.</div>')+'</div>';
+  // per orang
+  const grp=(rows,key,clKey,role)=>{ const m={}; rows.forEach(r=>{ const k2=r[key]||'-'; const o=m[k2]||(m[k2]={name:k2,role,tf:0,cod:0,cl:0}); o.tf+=n(r.tf); o.cod+=n(r.cod); o.cl+=n(r[clKey]); }); return Object.keys(m).map(k=>m[k]); };
+  let ppl = grp(cs,'cs','hasilClosing','CS').concat(grp(cr,'crm','closing','CRM')).filter(o=>o.tf+o.cod>0||o.cl>0);
+  const pf=o=>(o.tf+o.cod)>0?o.tf/(o.tf+o.cod):-1;
+  ppl.sort(st.sort==='pct' ? (a,b)=>pf(b)-pf(a) : st.sort==='cl' ? (a,b)=>b.cl-a.cl : (a,b)=>(b.tf+b.cod)-(a.tf+a.cod));
+  const pLimit = st.all?ppl.length:5;
+  const sortBtn=(k,l)=>'<button type="button" data-sort="'+k+'" class="'+(st.sort===k?'on':'')+'">'+l+'</button>';
+  const phtml = '<div class="pv-box"><div class="pv-h"><b>TF vs COD per Petugas</b><div class="pv-sort">'+sortBtn('tf','Terbanyak')+sortBtn('pct','% TF')+sortBtn('cl','Closing')+'</div></div>'
+    +(ppl.length ? ppl.slice(0,pLimit).map(o=>{ const t=o.tf+o.cod; return '<div class="pv-row p" title="'+escapeHtml(o.name)+' — TF '+num(o.tf)+' · COD '+num(o.cod)+' · Closing '+num(o.cl)+'"><div class="pv-nm"><span class="tag '+(o.role==='CS'?'blue':'purple')+'">'+o.role+'</span> '+escapeHtml(o.name)+'</div>'
+      +'<div class="pv-bar stk">'+(t>0?'<i class="tf" style="width:'+(o.tf/t*100).toFixed(1)+'%"></i><i class="cod" style="width:'+(o.cod/t*100).toFixed(1)+'%"></i>':'')+'</div>'
+      +'<div class="pv-val"><b>'+(t>0?pctFmt(o.tf/t*100):'-')+'</b><span>'+num(o.tf)+' / '+num(o.cod)+'</span></div></div>'; }).join('')
+      +(ppl.length>5?'<button type="button" class="pv-more" data-act="allppl">'+(st.all?'Tampilkan ringkas':'Lihat semua ('+ppl.length+' petugas)')+'</button>':'')
+      : '<div class="muted-note">Belum ada data TF/COD pada periode ini.</div>')+'</div>';
+  el.classList.add('pv-panel');
+  el.innerHTML='<div class="pv-top"><div><div class="panel-title" style="margin:0;">'+(opts.title||'💳 Rasio Pembelian &amp; % Transfer')+'</div><div class="panel-desc" style="margin:2px 0 0;">'+(opts.desc||'Hover untuk detail · klik tab/urutan untuk mengubah tampilan.')+'</div></div>'+tabs+'</div>'
+    +'<div class="pv-hero">'+donut+'<div class="pv-side">'+legend+'<div class="pv-chips">'+chips+'</div></div></div>'
+    +'<div class="pv-cols'+(opts.noVar?' one':'')+'">'+vhtml+phtml+'</div>';
+  if(!el._pvBound){
+    el._pvBound=true;
+    el.addEventListener('click',e=>{
+      const t=e.target.closest('[data-scope],[data-sort],[data-act]'); if(!t||!el.contains(t)) return;
+      const s2=PAY_STATE[elId];
+      if(t.dataset.scope){ s2.scope=t.dataset.scope; s2.all=false; }
+      else if(t.dataset.sort) s2.sort=t.dataset.sort;
+      else if(t.dataset.act==='allppl') s2.all=!s2.all;
+      else if(t.dataset.act==='allvar') s2.allVar=!s2.allVar;
+      const d=el._pay; payVarPanel(elId,d.csRows,d.crmRows,d.opts);
+    });
+    el.addEventListener('mouseover',e=>{
+      const g=e.target.closest('[data-seg]'); const dn=el.querySelector('.pv-donut'); if(!dn) return;
+      const mid=dn.querySelector('.pv-mid');
+      if(!g){ if(dn._def){ mid.innerHTML=dn._def; dn._def=null; dn.classList.remove('hl'); dn.removeAttribute('data-hl'); } return; }
+      const seg=g.dataset.seg; const [pcv,lb,cnt]=dn.dataset[seg].split('|');
+      if(!dn._def) dn._def=mid.innerHTML;
+      mid.innerHTML='<b>'+pcv+'</b><span>'+lb+' · '+cnt+'</span>'; dn.classList.add('hl'); dn.setAttribute('data-hl',seg);
+    });
+    el.addEventListener('mouseleave',()=>{ const dn=el.querySelector('.pv-donut'); if(dn&&dn._def){ dn.querySelector('.pv-mid').innerHTML=dn._def; dn._def=null; dn.classList.remove('hl'); dn.removeAttribute('data-hl'); } });
+  }
+}
+
 /* ---- Overview: ringkasan detail CS (ikut filter tanggal global) ---- */
 function renderOverviewCs(range){
   const kEl = document.getElementById('ovCsKpis');
@@ -3546,6 +3684,7 @@ function renderOverviewCs(range){
 
   renderCsBreakdown('ovCsNotReal', CS_NOTREAL, A.nr);
   renderCsBreakdown('ovCsNotClosing', CS_NOTCLOSING, A.nc);
+  try{ payVarPanel('ovCsPay', A.csRows, [], {noCrm:true, title:'💳 Rasio Pembelian & % Transfer — CS'}); }catch(e){ console.warn('payVar CS:',e); }
 
   if(chartReg['chartOvCsTrend']){ chartReg['chartOvCsTrend'].destroy(); delete chartReg['chartOvCsTrend']; }
   const dates = datesIn(range);
@@ -3582,6 +3721,7 @@ function renderOverviewCrm(range){
     card('blue','Hari Input', num(tot.days.size), 'dari '+datesIn(range).length+' hari periode', '')+
     card('red','Catatan Kendala', num(tot.kendala), tot.kendala>0 ? 'Lihat daftar di bawah' : 'Tidak ada kendala', '');
 
+  try{ payVarPanel('ovCrmPay', [], rows, {noCs:true, noVar:true, title:'💳 % Transfer — CRM', desc:'Persentase pembayaran Transfer (TF) vs COD dari closing CRM per CRM.'}); }catch(e){ console.warn('payVar CRM:',e); }
   const fun = document.getElementById('ovCrmFunnel');
   if(fun){
     const st = [['D0',tot.d0,'--green'],['D1',tot.d1,'--blue'],['D7',tot.d7,'--purple'],['D14',tot.d14,'--yellow']];
@@ -3828,6 +3968,14 @@ function render(){
     _set('kpiRoasTotalNote','(Omzet CS + CRM + CS DL) ÷ Spend + PPN'+_warn(_oc+_or+_od));
     _set('kpiCostClosing',(_cl>0&&totalSpend>0)?rupiahShort(totalSpend/_cl):'-');
     const _n=document.getElementById('ovRoasKpiNote'); if(_n) _n.textContent=_bn?('Brand: '+_bn):'Semua brand';
+    /* % Transfer (persen) & Rasio Pembelian Varian (format 2 : 1) */
+    const _tf=_sum(_cs,'tf')+_sum(_cr,'tf'), _cod=_sum(_cs,'cod')+_sum(_cr,'cod');
+    _set('ovTfPct',(_tf+_cod)>0?pctFmt(_tf/(_tf+_cod)*100):'-');
+    _set('ovTfSub',(_tf+_cod)>0?'TF '+num(_tf)+' · COD '+num(_cod)+' (CS + CRM)':'Belum ada data TF/COD');
+    const _vm={}; _cs.forEach(r=>{ const v=r.varian; if(v&&typeof v==='object') Object.keys(v).forEach(k=>{ _vm[k]=(_vm[k]||0)+(Number(v[k])||0); }); });
+    const _vi=Object.entries(_vm).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]), _vt=_vi.reduce((t,x)=>t+x[1],0), _v3=_vi.slice(0,3);
+    _set('ovVarRatio',_vi.length>1?ratioFmt(_v3.map(x=>x[1])):(_vi.length?'100%':'-'));
+    _set('ovVarSub',_vi.length?_v3.map(x=>escapeHtml(x[0])+' '+pctFmt(x[1]/_vt*100)).join(' · ')+' — '+num(_vt)+' botol'+(_vi.length>3?' ('+_vi.length+' varian, rasio 3 teratas)':''):'Belum ada data varian');
   }catch(e){ console.warn('KPI ROAS overview:',e); }
 
   // ---- performa advertiser ----
@@ -4433,6 +4581,7 @@ function renderLaporanCrm(range){
     card('blue','Hari Input', num(tot.days.size), 'dari '+datesIn(range).length+' hari periode', '')+
     card('red','Catatan Kendala', num(tot.kendala), tot.kendala>0 ? 'Lihat daftar di bawah' : 'Tidak ada kendala', '');
 
+  try{ payVarPanel('lapPayCrm', [], rows, {noCs:true, noVar:true, title:'💳 % Transfer — CRM', desc:'Persentase pembayaran Transfer (TF) vs COD dari closing CRM (ikut fokus CRM terpilih).'}); }catch(e){ console.warn('payVar lapCRM:',e); }
   // ---- Alur broadcast ----
   const fun = document.getElementById('lapCrmFunnel');
   if(fun){
@@ -4707,6 +4856,21 @@ function renderLaporanCsRekap(advRows, range){
   if(!tbody) return;
   const lbl = document.getElementById('lapCsKpiLbl'); if(lbl) lbl.textContent = CS_CLOSING_RATE_KPI;
   const A = lapCsAgg(advRows.map(r=>r.adv), range);
+  try{
+    const crmR=(typeof CRM_DATA!=='undefined'?CRM_DATA:[]).filter(r=>csRowInRange(r.tanggal,range));
+    { const nn=v=>Number(v)||0, sm=(a,k)=>a.reduce((t,r)=>t+nn(r[k]),0);
+      const tf=sm(A.csRows,'tf')+sm(crmR,'tf'), cod=sm(A.csRows,'cod')+sm(crmR,'cod');
+      const e1=document.getElementById('gabTfPct'), e2=document.getElementById('gabTfSub');
+      if(e1) e1.textContent=(tf+cod)>0?pctFmt(tf/(tf+cod)*100):'-';
+      if(e2) e2.textContent=(tf+cod)>0?'TF '+num(tf)+' · COD '+num(cod)+' (CS + CRM)':'Belum ada data TF/COD';
+      const vm={}; A.csRows.forEach(r=>{ const v=r.varian; if(v&&typeof v==='object') Object.keys(v).forEach(k=>{ vm[k]=(vm[k]||0)+nn(v[k]); }); });
+      const it=Object.entries(vm).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]), vt=it.reduce((t,x)=>t+x[1],0);
+      const e3=document.getElementById('gabVarTop'), e4=document.getElementById('gabVarSub');
+      if(e3) e3.innerHTML=it.length?'<span style="font-size:.62em;">'+it.slice(0,3).map(x=>escapeHtml(x[0])+' '+pctFmt(x[1]/vt*100)).join(' · ')+'</span>':'-';
+      if(e4) e4.textContent=it.length?num(vt)+' botol · '+it.length+' varian'+(it.length>1?' · Rasio top '+Math.min(3,it.length)+': '+ratioFmt(it.slice(0,3).map(x=>x[1])):''):'Belum ada data varian'; }
+    payVarPanel('lapPayRingkasan', A.csRows, crmR, {title:'💳 Rasio Pembelian & % Transfer (CS + CRM)'});
+    payVarPanel('lapPayCs', A.csRows, [], {noCrm:true, title:'💳 Rasio Pembelian & % Transfer — CS'});
+  }catch(e){ console.warn('payVar laporan:',e); }
   const map = {};
   const get = cs => map[cs] || (map[cs] = { cs, hari:new Set(), oo:0, real:0, closing:0, omzet:0, notReal:0, notClosing:0 });
   A.csRows.forEach(c=>{ const m = get(c.cs||'-'); m.hari.add(c.tanggal); m.oo+=lapN(c.leadOO); m.real+=lapN(c.leadReal); m.closing+=lapN(c.hasilClosing); m.omzet+=lapN(c.omzet); });
@@ -7197,6 +7361,7 @@ function renderCrmOverview(){
   set('crmKpiBroadcastSub', tBc>0 ? 'Closing/BC: '+pctFmt(tClosing/tBc*100) : '');
   set('crmKpiRO', num(tRO)); set('crmKpiROPct', tD1>0 ? pctFmt(tRO/tD1*100) : '0%');
   { const tTf=sum('tf'), tCod=sum('cod'); set('crmKpiTfPct', (tClosing>0&&(tTf>0||tCod>0)) ? pctFmt(tTf/tClosing*100) : '-'); set('crmKpiTfSub', (tTf>0||tCod>0) ? 'TF '+num(tTf)+' · COD '+num(tCod)+' dari '+num(tClosing)+' closing' : 'Belum ada data TF/COD'); }
+  try{ payVarPanel('crmPayPanel', [], rows, {noCs:true, noVar:true, title:'💳 % Transfer per CRM', desc:'Persentase pembayaran Transfer (TF) vs COD dari closing CRM pada periode terpilih.'}); }catch(e){ console.warn('payVar CRM page:',e); }
   set('crmKpiD0', num(tD0)); set('crmKpiD1', num(tD1)); set('crmKpiD7', num(tD7)); set('crmKpiD14', num(tD14));
   try{ renderOtPanel('crmTargetPanel','crm',null,{omzet:tOmzet,closing:tClosing,bc:tBc,potensial:tPot},range); }catch(e){ console.warn('Target CRM:',e); }
 
@@ -7990,6 +8155,18 @@ function calcClosingRate(c){
   return null;
 }
 function pctFmt(v){ return v==null ? '-' : v.toFixed(1).replace('.', ',')+'%'; }
+/* Rasio gaya "2 : 1". Disederhanakan dengan FPB; kalau angkanya masih besar, dinormalkan terhadap nilai terkecil (mis. 2,3 : 1). */
+function ratioFmt(arr){
+  var a=(arr||[]).map(function(x){return Math.round(Number(x)||0);});
+  var pos=a.filter(function(x){return x>0;});
+  if(a.length<2||!pos.length) return '-';
+  var g=function(x,y){return y?g(y,x%y):x;};
+  var d=pos.reduce(g,0)||1;
+  var sm=a.map(function(x){return x/d;});
+  if(Math.max.apply(null,sm)<=9) return sm.join(' : ');
+  var mn=Math.min.apply(null,pos);
+  return a.map(function(x){return String(Math.round(x/mn*10)/10).replace('.',',');}).join(' : ');
+}
 
 /* Ringkasan otomatis di form Input Data Harian CS — sama seperti Insight Otomatis
    di menu Data Input, tapi untuk Omzet/Hasil Closing/Lead/Closing Rate CS. */
@@ -8548,6 +8725,30 @@ async function saveCsInput(){
 document.getElementById('btnSaveCsInput').addEventListener('click', saveCsInput);
 const btnCsToday = document.getElementById('btnCsToday');
 if(btnCsToday) btnCsToday.addEventListener('click', ()=>{ document.getElementById('csTanggal').value = fmtISO(new Date()); });
+/* Input CS: Enter = kolom berikutnya, Ctrl+Enter = simpan, klik kolom angka = pilih isi lama */
+(function(){
+  const pg=document.getElementById('page-cs'); if(!pg) return;
+  const save=()=>document.getElementById('btnSaveCsInput');
+  pg.addEventListener('focusin',e=>{ const t=e.target; if(t&&t.matches&&t.matches('.cs-form input[type=number]')) setTimeout(()=>{ try{ t.select(); }catch(_){} },0); });
+  pg.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.shiftKey) return;
+    const t=e.target; if(!t||!t.matches||!t.matches('.cs-form input[type=number]')) return;
+    e.preventDefault();
+    if(e.ctrlKey||e.metaKey){ save().click(); return; }
+    const f=[...pg.querySelectorAll('.cs-form input[type=number]')].filter(x=>x.offsetParent!==null&&!x.disabled);
+    const i=f.indexOf(t); if(i<0) return;
+    if(i<f.length-1) f[i+1].focus(); else save().focus();
+  });
+  function badge(){
+    [['csNotRealInputs','csNotRealBadge'],['csNotClosingInputs','csNotClosingBadge']].forEach(([a,b])=>{
+      const w=document.getElementById(a), el=document.getElementById(b); if(!w||!el) return;
+      const sum=[...w.querySelectorAll('input')].reduce((t,x)=>t+(parseFloat(x.value)||0),0);
+      el.textContent=sum>0?('terisi '+sum):'opsional';
+    });
+  }
+  pg.addEventListener('input',badge);
+  save().addEventListener('click',()=>setTimeout(badge,500));
+})();
 
 function renderCsBreakdown(elId, sourceArr, entries, totalLeadBase){
   const wrap = document.getElementById(elId);
@@ -8607,6 +8808,7 @@ function renderCsData(){
     if(kpiNotClosing) kpiNotClosing.textContent = '0';
     if(kpiNotClosingPct) kpiNotClosingPct.textContent = '';
     renderCsBreakdown('csNotRealBreakdown', CS_NOTREAL, []);
+    try{ payVarPanel('csPayPanel', [], [], {noCrm:true}); }catch(e){}
     renderCsBreakdown('csNotClosingBreakdown', CS_NOTCLOSING, []);
     try{ renderCsTargetPanel(0,0,0,null,'semua',getRange()); }catch(e){ console.warn('Target CS:',e); }
     return;
@@ -8635,6 +8837,7 @@ function renderCsData(){
   if(kpiNotRealPct) kpiNotRealPct.textContent = totalLeadOO>0 ? pctFmt(totalNotReal/totalLeadOO*100)+' dari Lead OO' : '';
   if(kpiNotClosing) kpiNotClosing.textContent = num(totalNotClosing);
   if(kpiNotClosingPct) kpiNotClosingPct.textContent = totalLeadReal>0 ? pctFmt(totalNotClosing/totalLeadReal*100)+' dari Lead Real' : '';
+  try{ payVarPanel('csPayPanel', filtered, [], {noCrm:true, title:'💳 Rasio Pembelian & % Transfer — '+escapeHtml(csActiveTab)}); }catch(e){ console.warn('payVar CS page:',e); }
   renderCsBreakdown('csNotRealBreakdown', CS_NOTREAL, notRealEntries);
   renderCsBreakdown('csNotClosingBreakdown', CS_NOTCLOSING, notClosingEntries);
 
@@ -10482,6 +10685,45 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
 .bchip:active{transform:scale(.96);}
 .bchip.on{background:color-mix(in srgb,var(--accent) 16%,var(--panel));border-color:var(--accent);color:var(--text);font-weight:600;}
 .bchip.on::before{content:"✓";font-size:10px;color:var(--accent);}
+/* ---- Panel Rasio Pembelian & % Transfer ---- */
+.pv-panel{--pv-tf:var(--green);--pv-cod:var(--yellow);}
+.pv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.pv-tabs,.pv-sort{display:inline-flex;gap:2px;background:var(--panel-2);border-radius:9px;padding:3px;}
+.pv-tabs button,.pv-sort button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s;}
+.pv-sort button{padding:3px 9px;font-size:11.5px;}
+.pv-tabs button:hover,.pv-sort button:hover{color:var(--text);}
+.pv-tabs button.on,.pv-sort button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18);}
+.pv-hero{display:grid;grid-template-columns:168px 1fr;gap:20px;align-items:center;margin-bottom:16px;}
+.pv-donut{position:relative;width:168px;height:168px;}
+.pv-donut svg{width:100%;height:100%;transform:rotate(-90deg);}
+.pv-donut circle{fill:none;stroke-width:13;}
+.pv-trk{stroke:var(--panel-2);}
+.pv-seg{cursor:pointer;transition:opacity .15s,stroke-width .15s;animation:pvIn .7s ease-out;}
+.pv-seg.tf{stroke:var(--pv-tf);} .pv-seg.cod{stroke:var(--pv-cod);}
+.pv-donut.hl .pv-seg{opacity:.35;} .pv-donut[data-hl="tf"] .pv-seg.tf,.pv-donut[data-hl="cod"] .pv-seg.cod{opacity:1;stroke-width:15;}
+@keyframes pvIn{from{stroke-dasharray:0 400;}}
+.pv-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;}
+.pv-mid b{font-size:24px;font-weight:800;line-height:1.1;} .pv-mid span{font-size:11px;color:var(--muted);margin-top:2px;}
+.pv-side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.pv-leg{display:flex;flex-wrap:wrap;gap:8px;}
+.pv-leg>div{display:flex;align-items:center;gap:8px;background:var(--panel-2);border-radius:9px;padding:7px 12px;font-size:12.5px;cursor:default;}
+.pv-leg i{width:10px;height:10px;border-radius:50%;display:inline-block;} .pv-leg i.tf{background:var(--pv-tf);} .pv-leg i.cod{background:var(--pv-cod);}
+.pv-unk i{background:var(--muted);opacity:.5;} .pv-leg b{font-size:14px;margin-left:2px;} .pv-leg span{color:var(--muted);}
+.pv-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.pv-chip{background:var(--panel-2);border-radius:10px;padding:9px 12px;min-width:0;}
+.pv-chip span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;}
+.pv-chip b{font-size:17px;font-weight:700;} .pv-chip em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pv-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;} .pv-cols.one{grid-template-columns:1fr;}
+.pv-box{background:var(--panel-2);border-radius:12px;padding:12px 14px;min-width:0;}
+.pv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12.5px;} .pv-h span{color:var(--muted);font-size:11.5px;}
+.pv-row{display:grid;grid-template-columns:minmax(80px,32%) 1fr 74px;gap:10px;align-items:center;padding:5px 6px;margin:0 -6px;border-radius:8px;font-size:12.5px;transition:background .12s;}
+.pv-row:hover{background:color-mix(in srgb,var(--accent) 9%,transparent);}
+.pv-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pv-bar{height:9px;border-radius:6px;background:var(--panel);overflow:hidden;display:flex;}
+.pv-bar i{display:block;height:100%;border-radius:6px;transition:width .5s ease;} .pv-bar.stk i{border-radius:0;} .pv-bar i.tf{background:var(--pv-tf);} .pv-bar i.cod{background:var(--pv-cod);}
+.pv-val{text-align:right;line-height:1.15;} .pv-val b{display:block;font-size:12.5px;} .pv-val span{font-size:10.5px;color:var(--muted);}
+.pv-more{margin-top:6px;width:100%;border:1px dashed var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:6px;border-radius:8px;cursor:pointer;} .pv-more:hover{color:var(--text);border-color:var(--accent);}
+@media(max-width:760px){.pv-hero{grid-template-columns:1fr;justify-items:center;}.pv-side{width:100%;}.pv-cols{grid-template-columns:1fr;}}
 .br-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
 .br-kpis div,.br-k{background:var(--panel-2);border:1px solid transparent;border-radius:10px;padding:10px 12px;transition:border-color .15s,transform .15s;}
 .br-kpis div:hover,.br-k:hover{border-color:var(--line);}
@@ -10651,7 +10893,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
   const pctCod=(tf,cod,cl)=> (cl>0&&(tf>0||cod>0)) ? pctFmt(cod/cl*100) : '<span class="br-dash">-</span>';
   const varBlock=m=>{ const it=varItems(m), t=varTotal(m);
     if(!t) return '<div class="muted-note" style="margin-top:12px;">Belum ada data varian. Isi lewat form Input CS (bagian Varian Produk).</div>';
-    return '<div style="margin-top:14px;"><div class="br-tl">Rasio Pembelian per Varian · '+num(t)+' botol</div>'+it.map(([k,v])=>{ const p=v/t*100;
+    return '<div style="margin-top:14px;"><div class="br-tl">Rasio Pembelian per Varian · '+num(t)+' botol'+(it.length>1?' · rasio '+ratioFmt(it.map(x=>x[1])):'')+'</div>'+it.map(([k,v])=>{ const p=v/t*100;
       return '<div style="display:grid;grid-template-columns:minmax(80px,120px) 1fr 110px;gap:10px;align-items:center;margin-top:7px;font-size:12.5px;"><span>'+E(k)+'</span><span style="display:block;height:8px;border-radius:4px;background:var(--panel-2);overflow:hidden;"><span style="display:block;height:100%;width:'+p.toFixed(1)+'%;background:var(--accent);"></span></span><b style="text-align:right;">'+num(v)+' botol · '+pctFmt(p)+'</b></div>'; }).join('')+'</div>'; };
   const varCompact=m=>{ const it=varItems(m), t=varTotal(m); return t? it.map(([k,v])=>'<div style="white-space:nowrap;font-size:12px;">'+E(k)+' <b>'+pctFmt(v/t*100)+'</b></div>').join('') : '<span class="br-dash">-</span>'; };
   const varGroup=b=>{ const l=csVarianList(b.name), n=E(b.name);
@@ -10768,7 +11010,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
       if(r.showBrCpc)       L.push('   Cost / Closing : '+((has&&cl>0)?rupiah(x.spend/cl):'-'));
       if(x.closing>0&&(x.tf>0||x.cod>0)) L.push('   % TF CS        : '+pctFmt(x.tf/x.closing*100)+' (COD '+pctFmt(x.cod/x.closing*100)+')');
       if(x.cClosing>0&&(x.cTf>0||x.cCod>0)) L.push('   % TF CRM       : '+pctFmt(x.cTf/x.cClosing*100)+' (COD '+pctFmt(x.cCod/x.cClosing*100)+')');
-      { const vi=varItems(x.vmap), vt=varTotal(x.vmap); if(vt) L.push('   Rasio Varian   : '+vi.map(([k,v])=>k+' '+pctFmt(v/vt*100)).join(', ')); }
+      { const vi=varItems(x.vmap), vt=varTotal(x.vmap); if(vt) L.push('   Rasio Varian   : '+vi.map(([k,v])=>k+' '+pctFmt(v/vt*100)).join(', ')+(vi.length>1?' → '+ratioFmt(vi.map(([k,v])=>v)):'')); }
     };
     const T={spend:0,omzet:0,cOmzet:0,closing:0,cClosing:0,dlF:0,dlC:0,dlO:0,tf:0,cod:0,cTf:0,cCod:0}, TV={};
     list.forEach((b,i)=>{
@@ -11224,7 +11466,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
   const svg=k=>'<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>';
   /* [label, ikon, indeks anak pertama, indeks anak terakhir] — elemen di depan "common" selalu tampil */
   const CFG={
-    'crm':{n:15,common:3,tabs:[['Input Harian','edit',3,5],['Overview','chart',6,11],['Analisa per CRM','users',12,12],['Catatan & Riwayat','list',13,14]]},
+    'crm':{n:16,common:3,tabs:[['Input Harian','edit',3,5],['Overview','chart',6,12],['Analisa per CRM','users',13,13],['Catatan & Riwayat','list',14,15]]},
     'csdl':{n:12,common:1,tabs:[['Input','edit',1,4],['Ringkasan','chart',5,10],['Riwayat','list',11,11]]},
     'akun':{n:5,common:1,tabs:[['Pilih Akun WL','users',1,2],['Detail per Akun','chart',3,4]]},
     'integrasi':{n:7,common:1,tabs:[['Spreadsheet','link',1,4],['Reset Data','trash',5,6]]},
