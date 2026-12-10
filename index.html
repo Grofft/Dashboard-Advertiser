@@ -1123,6 +1123,7 @@ function authFail(msg){TOKEN='';try{sessionStorage.removeItem('mtok')}catch(x){}
 function doLogout(){TOKEN='';try{sessionStorage.removeItem('mtok')}catch(x){}location.reload()}
 document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
 </script>
+<style>body.bx-print [data-brremind]{display:none}</style>
 </head>
 <body>
 
@@ -11595,7 +11596,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
   function allView(BR,rg){
     const R=BR.map(b=>{ const x=X().stats(b,rg), d=derive(x); return {b,x,d}; }), T=R.reduce((t,r)=>t+r.d.tot,0), S=R.reduce((t,r)=>t+r.x.spend,0);
     const sorted=R.slice().sort((p,q)=>(q.d.roas||-1)-(p.d.roas||-1));
-    return '<div class="bx-g" style="margin-top:0">'+R.map(({b,x,d})=>'<div class="bx-mini" data-go="'+E(b.name)+'"><h4>'+E(b.name)+'<span class="br-roas '+cls(d.roas)+'">'+fx(d.roas)+'</span></h4><div>Spend + PPN<b>'+rupiah(x.spend)+'</b></div><div>Total Omzet<b>'+rupiah(d.tot)+'</b></div><div>Closing<b>'+num(d.cl)+'</b></div><div>Cost / Closing<b>'+(d.cpc?rupiah(d.cpc):'-')+'</b></div></div>').join('')+'</div>'
+    return '<div class="bx-g" style="margin-top:0">'+R.map(({b,x,d})=>'<div class="bx-mini" data-go="'+E(b.name)+'"><h4>'+E(b.name)+'<span class="br-roas '+cls(d.roas)+'">'+fx(d.roas)+'</span></h4><div>Spend + PPN<b>'+rupiah(x.spend)+'</b></div><div>Total Omzet<b>'+rupiah(d.tot)+'</b></div><div>Closing<b>'+num(d.cl)+'</b></div><div>Cost / Closing<b>'+(d.cpc?rupiah(d.cpc):'-')+'</b></div><div style="display:block;margin-top:8px">'+remBtn(b.name)+'</div></div>').join('')+'</div>'
       +'<div class="bx-g"><div class="card chart-card"><div class="panel-title">Peringkat ROAS Total</div><div class="panel-desc">Hijau = mencapai KPI '+ROAS_GABUNGAN_KPI.toFixed(1)+'x.</div>'+sorted.filter(r=>r.d.roas!=null).map(r=>'<div class="bx-bar"><span>'+E(r.b.name)+'</span><i><u style="width:'+Math.min(100,r.d.roas/Math.max(...sorted.map(z=>z.d.roas||0),ROAS_GABUNGAN_KPI)*100)+'%;background:var(--'+(r.d.roas>=ROAS_GABUNGAN_KPI?'good':'bad')+')"></u></i><b>'+fx(r.d.roas)+'</b></div>').join('')+'</div>'
       +'<div class="card chart-card"><div class="panel-title">Kontribusi Omzet</div><div class="panel-desc">Bagian tiap brand dari total omzet semua brand.</div>'+bars(R.map(r=>({l:r.b.name,v:r.d.tot})).sort((p,q)=>q.v-p.v),v=>T>0?pctFmt(v/T*100):'-')+'<div class="muted-note" style="margin-top:8px">Total spend '+rupiah(S)+' · total omzet '+rupiah(T)+'</div></div></div>';
   }
@@ -11632,15 +11633,45 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
       const val=i.a==null?'-':(i.pct?pctFmt(i.a):i.a.toFixed(1).replace('.',',')+' : 1');
       const tg=i.t==null?'target belum diatur':'target '+String(i.t).replace('.',',')+u+(i.nd&&i.a==null?' · '+i.nd:'');
       return '<div class="bx-kc '+st+'" data-sub="'+(i.t==null?'set':i.go)+'" title="Klik untuk '+(i.t==null?'mengatur target':'melihat detail')+'"><span>'+i.l+'</span><b>'+val+'</b><small>'+tg+'</small><i><u style="width:'+((i.a!=null&&i.t>0)?Math.min(100,i.a/i.t*100):0)+'%"></u></i></div>'; }).join('')+'</div>'; };
+  /* ===== Reminder per brand: pesan WA siap paste (hasil vs target, harapan) sesuai periode terpilih ===== */
+  const remBtn=n=>'<button type="button" class="btn-adv-shortfall" data-brremind="'+E(n)+'" title="Salin pesan reminder brand ini sesuai periode yang dipilih">📉 Reminder Brand</button>';
+  function brandReminderText(b,rg){
+    const x=X().stats(b,rg), d=derive(x), k=X().kpiOf(b), f=fmtDateID;
+    let m='📉 *Reminder Brand — '+b.name+'*\n';
+    m+='Periode: '+(f(rg[0])===f(rg[1])?f(rg[0]):f(rg[0])+' s/d '+f(rg[1]))+'\n';
+    [['Advertiser',b.advertisers],['CS',b.cs],['CRM',b.crm]].forEach(([l,a])=>{ if(a&&a.length) m+=l+': '+a.join(', ')+'\n'; });
+    if(x.n+x.spend===0) return m+'\nBelum ada data periode ini, mohon segera diinput ya 🙏';
+    m+='\n*Ringkasan*\n- Spend + PPN: '+rupiah(x.spend)+'\n- Total Omzet: '+rupiah(d.tot)+'\n- Total Closing: '+num(d.cl)+'\n';
+    if(d.cpl!=null) m+='- CPL Real: '+rupiah(d.cpl)+'\n';
+    const lines=[], hopes=[];
+    const dec=v=>v.toFixed(1).replace('.',',');
+    const cek=(label,a,t,fmt,hope)=>{ if(a==null||t==null||!isFinite(a)) return; const ok=a>=t; lines.push('- '+label+': '+fmt(a)+' / target '+fmt(t)+(ok?' ✅':' ⚠️')); if(!ok) hopes.push('- '+hope); };
+    const pct=v=>dec(v)+'%';
+    if(x.spend>0) cek('ROAS Total',d.roas,ROAS_GABUNGAN_KPI,v=>v.toFixed(2).replace('.',',')+'x',
+      '*Semua tim*: omzet kurang '+rupiah(Math.max(ROAS_GABUNGAN_KPI*x.spend-d.tot,0))+' lagi untuk mencapai ROAS '+ROAS_GABUNGAN_KPI.toFixed(2).replace('.',',')+'x (target omzet '+rupiah(ROAS_GABUNGAN_KPI*x.spend)+', sudah masuk '+rupiah(d.tot)+').');
+    cek('Closing Rate CS',x.real>0?x.closing/x.real*100:null,CS_CLOSING_RATE_KPI,pct,'*CS*: perkuat follow-up dan penanganan keberatan.');
+    const v=Object.values(x.vmap||{}).filter(n=>n>0).sort((a,c)=>c-a);
+    cek('Rasio Pembelian',v.length>1?v[0]/v[1]:null,k.csRatio,n=>dec(n)+' : 1','*CS*: arahkan pembelian ke varian utama sesuai rasio target.');
+    cek('% TF CS',(x.closing>0&&(x.tf>0||x.cod>0))?x.tf/x.closing*100:null,k.csTf,pct,'*CS*: dorong pembayaran transfer.');
+    cek('CR CS DL',x.dlF>0?x.dlC/x.dlF*100:null,k.csdlCr,pct,'*CS DL*: tindak lanjuti ulang lead yang belum closing.');
+    cek('Repeat Order (CRM)',x.d1>0?x.cClosing/x.d1*100:null,k.crmRo,pct,'*CRM*: rapikan follow-up D1 dan penawaran repeat order.');
+    cek('% TF CRM',(x.cClosing>0&&(x.cTf>0||x.cCod>0))?x.cTf/x.cClosing*100:null,k.crmTf,pct,'*CRM*: dorong pembayaran transfer.');
+    if(!lines.length) return m+'\nBelum ada KPI yang bisa dibandingkan, mohon lengkapi inputnya ya 🙏';
+    m+='\n*Hasil vs target*\n'+lines.join('\n')+'\n';
+    if(!hopes.length) return m+'\n✅ KPI yang terukur sudah terpenuhi. Pertahankan ya, terima kasih 🙏';
+    return m+'\n*Harapan*\n'+hopes.join('\n')+'\n- Mohon update progres dan kabari lebih awal kalau ada kendala.\n\nTerima kasih 🙏';
+  }
+
   function head(BR,R,rg){
     const b=BR.find(z=>z.name===V.tab), r=R[b.name], rank=BR.filter(z=>R[z.name].d.roas!=null).sort((p,q)=>R[q.name].d.roas-R[p.name].d.roas).findIndex(z=>z.name===b.name)+1;
     const T=BR.reduce((t,z)=>t+R[z.name].d.tot,0), pill=(l,a)=>'<span class="bx-chip">'+l+': '+(a.length?a.map(E).join(', '):'belum diatur')+'</span>';
     return '<div class="card" style="padding:14px 16px"><div class="bx-hd">'+X().av(b.name)+'<h2>'+E(b.name)+'</h2>'+(rank?'<span class="bx-chip '+cls(r.d.roas)+'">ROAS #'+rank+' dari '+BR.length+' brand</span>':'')+(T>0?'<span class="bx-chip">'+pctFmt(r.d.tot/T*100)+' dari total omzet</span>':'')
-      +'<span style="flex:1"></span><span class="muted-note">'+fmtDateID(rg[0])+(+rg[0]===+rg[1]?'':' – '+fmtDateID(rg[1]))+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+pill('Advertiser',b.advertisers||[])+pill('CS',b.cs||[])+pill('CRM',b.crm||[])+'</div></div>'
+      +'<span style="flex:1"></span>'+remBtn(b.name)+'<span class="muted-note">'+fmtDateID(rg[0])+(+rg[0]===+rg[1]?'':' – '+fmtDateID(rg[1]))+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+pill('Advertiser',b.advertisers||[])+pill('CS',b.cs||[])+pill('CRM',b.crm||[])+'</div></div>'
       +(V.sub==='set'?'':score(b,r.x))+'<div class="bx-sub">'+[['ring','📊 Ringkasan'],['ik','📣 Iklan & Advertiser'],['cs','🎧 CS'],['crm','🔁 CRM & CS DL'],['set','⚙ Tim & Akun']].map(s=>'<div class="bx-s'+(V.sub===s[0]?' on':'')+'" data-sub="'+s[0]+'">'+s[1].replace('&','&amp;')+'</div>').join('')+'</div>';
   }
   document.addEventListener('click',ev=>{
     const pg=$('page-brand'); if(!pg||!pg.contains(ev.target)) return; const q=s=>ev.target.closest(s); let t;
+    if(t=q('[data-brremind]')){ const b=X().BR.find(z=>z.name===t.dataset.brremind); if(b) otCopy(brandReminderText(b,getRange()),t,'brand '+b.name); return; }
     if(t=q('[data-tab].bx-t,[data-go]')){ V.tab=t.dataset.tab||t.dataset.go; if(t.dataset.go) V.sub='ring'; }
     else if(t=q('.bx-s,.bx-kc')) V.sub=t.dataset.sub;
     else if(t=q('[data-met]')){ const k=t.dataset.met; V.met.has(k)?(V.met.size>1&&V.met.delete(k)):V.met.add(k); }
