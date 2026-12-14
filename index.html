@@ -95,7 +95,7 @@
 :root{
   --bg:#0F1115; --panel:#171B22; --panel-2:#1D222B; --line:#2A3040;
   --text:#E7E9EE; --muted:#8B93A7;
-  --green:#22C55E; --greendark:#15803D; --yellow:#F5C518; --red:#EF4444; --blue:#38BDF8; --purple:#A78BFA;
+  --green:#22C55E; --greendark:#15803D; --yellow:#F5C518; --red:#EF4444; --blue:#38BDF8; --purple:#A78BFA; --teal:#2DD4BF;
   --scrollbar:#2A3343; --td-border:#1D2531; --footer-text:#4D566A; --code-bg:#0E1117;
   --chart-grid:#1D2531; --chart-tick:#5C6678;
   --th-text:#0B0F14;
@@ -117,7 +117,7 @@
 :root[data-theme="light"]{
   --bg:#F4F8F6; --panel:#FFFFFF; --panel-2:#EEF6F1; --line:#DCE7E1;
   --text:#12161C; --muted:#5B6577;
-  --green:#16A34A; --greendark:#166534; --yellow:#B8860B; --red:#D7384F; --blue:#2B6FE0; --purple:#7A56E0;
+  --green:#16A34A; --greendark:#166534; --yellow:#B8860B; --red:#D7384F; --blue:#2B6FE0; --purple:#7A56E0; --teal:#0D9488;
   --scrollbar:#C7CEDA; --td-border:#E3E7EE; --footer-text:#9AA3B2; --code-bg:#F0F2F6;
   --chart-grid:#E3E7EE; --chart-tick:#7A8494;
   --th-text:#FFFFFF;
@@ -229,7 +229,7 @@ body{background:var(--bg);color:var(--text);font-family:'Roboto',sans-serif;font
 .crm-person-empty{padding:22px 18px;text-align:center;}
 .crm-person-sub{font-size:11.5px;opacity:.85;margin-top:4px;color:inherit;}
 .crm-bc-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:16px 18px;}
-.crm-bc-split{display:grid;grid-template-columns:repeat(4,minmax(70px,1fr));gap:10px;flex:1;min-width:280px;max-width:520px;}
+.crm-bc-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px;flex:1;min-width:280px;max-width:520px;}
 .crm-bc-split div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;text-align:center;}
 .crm-bc-split span{display:block;font-size:11px;letter-spacing:.5px;opacity:.85;}
 .crm-bc-split b{font-size:19px;font-weight:700;}
@@ -1159,7 +1159,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
         <div class="navbtn" data-page="cs-ringkasan" data-label="Ringkasan CS" tabindex="0"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/></svg><span class="lbl">Ringkasan CS</span></div>
         <div class="navbtn" data-page="crm" data-label="CRM" tabindex="0"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span class="lbl">CRM</span></div>
         <div class="navbtn" data-page="csdl" data-label="CS DL" tabindex="0"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="lbl">CS DL</span></div>
-        <div class="navbtn" data-page="target" data-label="Target Omzet" tabindex="0"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span class="lbl">Target Omzet</span><span class="nav-badge" id="navBadgeTarget" hidden></span></div>
+        <div class="navbtn" data-page="target" data-label="Target" tabindex="0"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span class="lbl">Target</span><span class="nav-badge" id="navBadgeTarget" hidden></span></div>
       </div>
       </div>
     </div>
@@ -1328,13 +1328,13 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       </div>
       <div class="card chart-card">
         <div class="panel-title">Alur Broadcast</div>
-        <div class="panel-desc">Jumlah broadcast per tahap (D0, D1, D7, D14).</div>
+        <div class="panel-desc">Jumlah broadcast per tahap (D0, D1, D7, D14, D21).</div>
         <div id="ovCrmFunnel"></div>
       </div>
     </div>
     <div class="card chart-card">
       <div class="panel-title">Detail per CRM</div>
-      <div class="table-scroll"><table><thead><tr><th>CRM</th><th>Hari Input</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>Total BC</th><th>Closing</th><th>Closing/BC</th><th>RO vs D1</th><th>Omzet</th><th>Omzet/Closing</th><th>Potensial</th></tr></thead><tbody id="ovCrmTable"></tbody></table></div>
+      <div class="table-scroll"><table><thead><tr><th>CRM</th><th>Hari Input</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>D21</th><th>Total BC</th><th>Closing</th><th>Closing/BC</th><th>RO vs D1</th><th>Omzet</th><th>Omzet/Closing</th><th>Potensial</th></tr></thead><tbody id="ovCrmTable"></tbody></table></div>
     </div>
   </div>
 
@@ -1372,13 +1372,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
   <div id="brCards"></div>
 </div><!-- /page-brand -->
 <div class="page ovx" id="page-advertiser">
-  <div class="section-header" style="margin-top:0;"><h1>Data Hasil Advertiser</h1><div class="muted-note">Real, OO, budget, kekurangan, CPL, dan pengaturan target tiap advertiser</div></div>
-
-  <!-- Tab: Hasil vs Target -->
-  <div class="period-btns" id="advPageTabs" style="margin-bottom:18px;">
-    <div class="period-btn active" data-advtab="hasil">📊 Hasil</div>
-    <div class="period-btn" data-advtab="target">◎ Target</div>
-  </div>
+  <div class="section-header" style="margin-top:0;"><h1>Data Hasil Advertiser</h1><div class="muted-note">Real, OO, budget, kekurangan, dan CPL tiap advertiser. Target diatur di menu Target</div></div>
 
   <!-- ============ SUB-TAB: HASIL ============ -->
   <div id="advTabHasil" class="advsubtab">
@@ -1387,48 +1381,6 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       <div class="panel-title">Lead, CPL &amp; Kekurangan vs Target Budget</div>
       <div class="panel-desc">Berdasarkan akun terpilih pada periode terpilih</div>
       <div class="adv-cards-grid" id="tblAdvertiser"></div>
-    </div>
-  </div>
-
-  <!-- ============ SUB-TAB: TARGET & PENGATURAN ============ -->
-  <div id="advTabTarget" class="advsubtab" style="display:none;">
-    <div class="section-header" style="margin-top:0;"><h2>Target Budget per Advertiser</h2><div class="muted-note">Atur target harian atau bulanan — kalkulasi Kekurangan otomatis menyesuaikan</div></div>
-
-    <!-- PANEL TARGET (hanya override per bulan — Target Default dihapus, tidak ada fallback lagi) -->
-    <div class="target-panel" style="margin-bottom:14px;">
-      <div class="monthly-target-note" id="targetModeNote">
-        <b>Target Bulanan:</b> isi target tiap bulan untuk tiap advertiser. Bulan yang belum diisi = target 0 (tidak ada fallback ke nilai default lagi). Kekurangan = Budget (Non PPN) − (Target bulan itu × jumlah hari dalam periode; standar <span class="stdHariLbl">29</span> hari untuk periode satu bulan penuh).
-      </div>
-
-      <!-- PANEL OVERRIDE BULANAN -->
-      <div id="panelTargetBulanan" style="margin-top:4px;">
-        <div style="margin-bottom:12px;">
-          <div class="muted-note" style="margin-bottom:10px;">Pilih bulan untuk diisi. Bulan dengan target ditandai <span style="color:var(--yellow);font-weight:700;">kuning</span>; bulan tanpa tanda belum diisi (target 0).</div>
-          <div class="month-picker" id="monthPicker"></div>
-        </div>
-
-        <!-- Copy from month -->
-        <div class="target-copy-bar">
-          <span style="font-size:12px;color:var(--muted);font-weight:600;">Salin dari bulan:</span>
-          <select id="copyFromMonth">
-            <option value="">-- Pilih bulan sumber --</option>
-          </select>
-          <button class="btn" id="btnCopyFromMonth" style="background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 14px;font-weight:700;font-size:12px;cursor:pointer;">Salin ke Bulan Ini</button>
-          <button class="btn" id="btnCopyToAll" style="background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 14px;font-weight:700;font-size:12px;cursor:pointer;">Salin ke Semua Bulan</button>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;">
-          <span style="font-size:12.5px;font-weight:700;">📅 Standar jumlah hari dalam sebulan (pengali target)</span>
-          <div class="period-btns" id="stdHariBtns" style="width:auto;">
-            <div class="period-btn" data-h="28">28</div><div class="period-btn" data-h="29">29</div><div class="period-btn" data-h="30">30</div><div class="period-btn" data-h="31">31</div><div class="period-btn" data-h="auto" title="Bulan 31 hari → 29, bulan 30 hari → 28, bulan 28/29 hari → 28">⚙ Otomatis</div>
-          </div>
-          <span class="muted-note" style="margin:0;">atau isi manual:</span>
-          <input type="number" id="stdHariInput" min="1" max="31" step="1" value="29" style="width:70px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;font-size:13px;">
-          <span class="muted-note" style="margin:0;">Target bulan penuh = target harian × <b class="stdHariLbl">29</b> hari <span id="stdAutoNote"></span></span>
-        </div>
-        <div id="targetRowsMonthly"></div>
-        <div class="muted-note" style="margin-top:8px;">Kekurangan target spending bulanan = Budget (Non PPN) bulan ini − (Target bulan itu × <span class="stdHariLbl">29</span> hari, standar yang bisa diatur di atas). Kekurangan di kartu dashboard periode manapun kini juga memakai standar <span class="stdHariLbl">29</span> hari yang sama untuk periode satu bulan penuh (bukan jumlah hari asli periode), supaya semua angka kekurangan selalu konsisten.</div>
-      </div>
     </div>
   </div>
 
@@ -1528,7 +1480,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     </div>
     <div class="muted-note" id="sheetSyncMsg" style="margin-bottom: 10px; color: var(--muted);">Belum ada sinkronisasi pada sesi ini.</div>
     <div id="scriptBox" style="display:none;">
-      <div class="muted-note" style="margin-bottom:8px;">Buka Google Sheet Anda → <b>Extensions → Apps Script</b> → tempel kode ini → <b>Deploy → New deployment → Web app</b> (Execute as: Me, Who has access: Anyone) → salin URL yang dihasilkan ke kolom di atas. Buat 7 sheet bernama <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">Akun</code> (kolom: tanggal, nama, budget, spendppn), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">Leads</code> (kolom: tanggal, advertiser, real, oo), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CS</code> (kolom: tanggal, cs, advertiser, omzet, hasilclosing, leadreal, leadoo), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CSTidakReal</code> (kolom: tanggal, cs, advertiser, kategori, jumlah), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CSTidakClosing</code> (kolom: tanggal, cs, advertiser, kategori, jumlah), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CRM</code> (kolom: tanggal, crm, d0, d1, d7, d14, closing, omzet, potensial, kendala, repeatorder), dan <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">Pengaturan</code> (kolom: jenis, data1, data2, data3, data4, data5 — satu sheet gabungan untuk daftar akun WL, histori akun, target, roster CS, kategori Tidak Real, dan kategori Tidak Closing; otomatis terisi dari dashboard, tidak perlu diisi manual). Kalau sebelumnya sudah punya sheet AkunWL, AkunHistori, Target, CSRoster, CSKategoriTidakReal, dan CSKategoriTidakClosing, jalankan fungsi <b>migrasiKePengaturan</b> sekali dari editor Apps Script untuk memindahkan isinya, lalu sheet lama boleh dihapus.</div>
+      <div class="muted-note" style="margin-bottom:8px;">Buka Google Sheet Anda → <b>Extensions → Apps Script</b> → tempel kode ini → <b>Deploy → New deployment → Web app</b> (Execute as: Me, Who has access: Anyone) → salin URL yang dihasilkan ke kolom di atas. Buat 7 sheet bernama <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">Akun</code> (kolom: tanggal, nama, budget, spendppn), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">Leads</code> (kolom: tanggal, advertiser, real, oo), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CS</code> (kolom: tanggal, cs, advertiser, omzet, hasilclosing, leadreal, leadoo), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CSTidakReal</code> (kolom: tanggal, cs, advertiser, kategori, jumlah), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CSTidakClosing</code> (kolom: tanggal, cs, advertiser, kategori, jumlah), <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">CRM</code> (kolom: tanggal, crm, d0, d1, d7, d14, d21, closing, omzet, potensial, kendala, repeatorder, brand, tf, cod), dan <code style="background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--green);">Pengaturan</code> (kolom: jenis, data1, data2, data3, data4, data5 — satu sheet gabungan untuk daftar akun WL, histori akun, target, roster CS, kategori Tidak Real, dan kategori Tidak Closing; otomatis terisi dari dashboard, tidak perlu diisi manual). Kalau sebelumnya sudah punya sheet AkunWL, AkunHistori, Target, CSRoster, CSKategoriTidakReal, dan CSKategoriTidakClosing, jalankan fungsi <b>migrasiKePengaturan</b> sekali dari editor Apps Script untuk memindahkan isinya, lalu sheet lama boleh dihapus.</div>
       <pre style="background:var(--report-preview-bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:11px;line-height:1.6;overflow-x:auto;color:var(--report-preview-text);font-family:'Roboto',sans-serif;" id="scriptCode"></pre>
       <button class="btn secondary" id="btnCopyScript" style="background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 14px;font-weight:700;font-size:12px;cursor:pointer;">Salin Kode</button>
     </div>
@@ -1788,6 +1740,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
         <div class="target-row" style="grid-template-columns:1fr;"><label>Broadcast D1</label><input type="number" id="crmD1" placeholder="Contoh: 80" step="1" inputmode="numeric"></div>
         <div class="target-row" style="grid-template-columns:1fr;"><label>Broadcast D7</label><input type="number" id="crmD7" placeholder="Contoh: 60" step="1" inputmode="numeric"></div>
         <div class="target-row" style="grid-template-columns:1fr;"><label>Broadcast D14</label><input type="number" id="crmD14" placeholder="Contoh: 40" step="1" inputmode="numeric"></div>
+        <div class="target-row" style="grid-template-columns:1fr;"><label>Broadcast D21</label><input type="number" id="crmD21" placeholder="Contoh: 30" step="1" inputmode="numeric"></div>
 
         <div class="muted-note" style="margin:10px 0 6px;font-weight:600;color:var(--text);">🎯 Hasil</div>
         <div class="target-row" style="grid-template-columns:1fr;"><label>Jumlah Closing (sama dengan Repeat Order)</label><input type="number" id="crmClosing" placeholder="Contoh: 5" step="1" inputmode="numeric"></div>
@@ -1832,6 +1785,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       <div><span>D1</span><b id="crmKpiD1">0</b></div>
       <div><span>D7</span><b id="crmKpiD7">0</b></div>
       <div><span>D14</span><b id="crmKpiD14">0</b></div>
+      <div><span>D21</span><b id="crmKpiD21">0</b></div>
     </div>
   </div>
 
@@ -1846,7 +1800,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     <div class="panel-title" style="margin-bottom:12px;">Rekap per CRM</div>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>CRM</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>Total BC</th><th>Closing</th><th>Omzet</th><th>Potensial</th><th>% RO</th><th>Closing / BC</th></tr></thead>
+        <thead><tr><th>CRM</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>D21</th><th>Total BC</th><th>Closing</th><th>Omzet</th><th>Potensial</th><th>% RO</th><th>Closing / BC</th></tr></thead>
         <tbody id="tblCrmRekap"></tbody>
       </table>
     </div>
@@ -1890,7 +1844,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     <div class="panel-title" style="margin-bottom:12px;">Riwayat Harian <span class="muted-note" id="crmRiwayatFor"></span></div>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Tanggal</th><th>CRM</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>Closing</th><th>Omzet</th><th>Potensial</th><th>% RO</th><th>TF / COD</th><th>% TF</th><th>Kendala</th><th>Aksi</th></tr></thead>
+        <thead><tr><th>Tanggal</th><th>CRM</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>D21</th><th>Closing</th><th>Omzet</th><th>Potensial</th><th>% RO</th><th>TF / COD</th><th>% TF</th><th>Kendala</th><th>Aksi</th></tr></thead>
         <tbody id="tblCrmData"></tbody>
       </table>
     </div>
@@ -1951,17 +1905,64 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
 
 
 <div class="page ovx" id="page-target">
-  <div class="section-header" style="margin-top:0;"><h1>Target Omzet</h1><div class="muted-note">Target omzet harian per CS, CRM, dan CS DL — dikali standar hari seperti target Advertiser</div></div>
+  <div class="section-header" style="margin-top:0;"><h1>Target</h1><div class="muted-note">Target Advertiser, CS, CRM, dan CS DL diatur di satu halaman, dengan bulan dan standar hari yang sama</div></div>
   <div class="card" style="margin-bottom:16px;">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <span style="font-size:12.5px;font-weight:700;">📅 Bulan</span>
       <input type="month" id="otMonth" style="background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:6px 9px;font-size:12.5px;">
-      <button type="button" class="btn" id="otCopyAll" style="padding:6px 12px;font-size:12px;">Salin semua dari bulan lalu</button>
+      <button type="button" class="btn" id="otCopyAll" style="padding:6px 12px;font-size:12px;">Salin target omzet dari bulan lalu</button>
       <span class="muted-note" id="otMsg" style="margin:0;font-size:11.5px;"></span>
     </div>
     <div class="muted-note" id="otPeriodNote" style="margin-top:8px;"></div>
-    <div class="muted-note" style="margin-top:4px;">Isi <b>target harian</b>; target bulan penuh = target harian × standar hari (diatur di menu Data Hasil Advertiser → Target). Target tersimpan otomatis &amp; ikut sinkron ke spreadsheet. Realisasi = total omzet pada bulan terpilih (tidak terpengaruh filter tanggal global).</div>
+    <div class="muted-note" style="margin-top:4px;">Isi <b>target harian</b>; target bulan penuh = target harian × standar hari (diatur di atas). Target tersimpan otomatis &amp; ikut sinkron ke spreadsheet. Realisasi = total omzet pada bulan terpilih (tidak terpengaruh filter tanggal global).</div>
+    <div style="margin-top:12px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;">
+          <span style="font-size:12.5px;font-weight:700;">📅 Standar jumlah hari dalam sebulan (pengali target)</span>
+          <div class="period-btns" id="stdHariBtns" style="width:auto;">
+            <div class="period-btn" data-h="28">28</div><div class="period-btn" data-h="29">29</div><div class="period-btn" data-h="30">30</div><div class="period-btn" data-h="31">31</div><div class="period-btn" data-h="auto" title="Bulan 31 hari → 29, bulan 30 hari → 28, bulan 28/29 hari → 28">⚙ Otomatis</div>
+          </div>
+          <span class="muted-note" style="margin:0;">atau isi manual:</span>
+          <input type="number" id="stdHariInput" min="1" max="31" step="1" value="29" style="width:70px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;font-size:13px;">
+          <span class="muted-note" style="margin:0;">Target bulan penuh = target harian × <b class="stdHariLbl">29</b> hari <span id="stdAutoNote"></span></span>
+        </div>
+    </div>
   </div>
+  <!-- ============ TARGET ADVERTISER ============ -->
+  <div id="advTabTarget" style="margin-bottom:22px;">
+    <div class="section-header" style="margin-top:0;"><h2>Target Budget per Advertiser</h2><div class="muted-note">Atur target harian atau bulanan — kalkulasi Kekurangan otomatis menyesuaikan</div></div>
+
+    <!-- PANEL TARGET (hanya override per bulan — Target Default dihapus, tidak ada fallback lagi) -->
+    <div class="target-panel" style="margin-bottom:14px;">
+      <div class="monthly-target-note" id="targetModeNote">
+        <b>Target Bulanan:</b> isi target tiap bulan untuk tiap advertiser. Bulan yang belum diisi = target 0 (tidak ada fallback ke nilai default lagi). Kekurangan = Budget (Non PPN) − (Target bulan itu × jumlah hari dalam periode; standar <span class="stdHariLbl">29</span> hari untuk periode satu bulan penuh).
+      </div>
+
+      <!-- PANEL OVERRIDE BULANAN -->
+      <div id="panelTargetBulanan" style="margin-top:4px;">
+        <div style="margin-bottom:12px;">
+          <div class="month-picker" id="monthPicker" hidden style="display:none;"></div>
+        </div>
+
+        <!-- Copy from month -->
+        <div class="target-copy-bar">
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">Salin dari bulan:</span>
+          <select id="copyFromMonth">
+            <option value="">-- Pilih bulan sumber --</option>
+          </select>
+          <button class="btn" id="btnCopyFromMonth" style="background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 14px;font-weight:700;font-size:12px;cursor:pointer;">Salin ke Bulan Terpilih</button>
+          <button class="btn" id="btnCopyToAll" style="background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 14px;font-weight:700;font-size:12px;cursor:pointer;">Salin ke Semua Bulan</button>
+        </div>
+
+        <div id="targetRowsMonthly"></div>
+        <div class="muted-note" style="margin-top:8px;">Kekurangan target spending bulanan = Budget (Non PPN) bulan ini − (Target bulan itu × <span class="stdHariLbl">29</span> hari, standar yang bisa diatur di atas). Kekurangan di kartu dashboard periode manapun kini juga memakai standar <span class="stdHariLbl">29</span> hari yang sama untuk periode satu bulan penuh (bukan jumlah hari asli periode), supaya semua angka kekurangan selalu konsisten.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Target Omzet CS, CRM, dan CS DL</h2></div>
+  <div class="card" id="otPanel-cs" style="margin-bottom:16px;"></div>
+  <div class="card" id="otPanel-crm" style="margin-bottom:16px;"></div>
+  <div class="card" id="otPanel-csdl" style="margin-bottom:16px;"></div>
   <div class="card" id="kpiSettingsCard" style="margin-bottom:16px;">
     <div style="font-size:13.5px;font-weight:700;margin-bottom:4px;">⚙️ Patokan KPI</div>
     <div class="muted-note" style="margin-bottom:10px;">Angka patokan hijau/merah &amp; status “Sesuai Target” di seluruh dashboard. Tersimpan di browser ini (ikut tersimpan di state lokal). <b>KPI per brand</b> (rasio pembelian 4 : 1, CR CS DL 10%, repeat order CRM 10%, dan target % TF) diatur di halaman Per Brand → ⚙ Atur brand.</div>
@@ -1976,9 +1977,6 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       <span class="muted-note" id="kpiMsg" style="margin:0;font-size:11.5px;"></span>
     </div>
   </div>
-  <div class="card" id="otPanel-cs" style="margin-bottom:16px;"></div>
-  <div class="card" id="otPanel-crm" style="margin-bottom:16px;"></div>
-  <div class="card" id="otPanel-csdl" style="margin-bottom:16px;"></div>
 </div><!-- /page-target -->
 
 <div class="page ovx" id="page-laporan">
@@ -2071,7 +2069,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       <div class="lap-print-title">📞 Closing &amp; CS</div>
       <details class="lap-how laporan-noprint"><summary>📖 Cara membaca tabel ini</summary><ul>
 <li><b>% Lead Real</b> = Lead Real ÷ Lead OO (persentase dari Lead OO). <b>vs Target</b> = Budget ÷ target budget.</li>
-<li><b>CPP</b> = Spending + PPN ÷ Closing. <b>ROAS</b> di tabel ini = Omzet CS ÷ Spending + PPN (informasi saja). Patokan KPI <b><span class="roasKpiTxt">2.1</span>x</b> (diatur di menu Target Omzet) berlaku untuk <b>ROAS Gabungan = (Omzet CS + CRM + CS DL) ÷ Spending + PPN</b> pada kartu di atas: hijau ≥ KPI, merah &lt; KPI.</li>
+<li><b>CPP</b> = Spending + PPN ÷ Closing. <b>ROAS</b> di tabel ini = Omzet CS ÷ Spending + PPN (informasi saja). Patokan KPI <b><span class="roasKpiTxt">2.1</span>x</b> (diatur di menu Target) berlaku untuk <b>ROAS Gabungan = (Omzet CS + CRM + CS DL) ÷ Spending + PPN</b> pada kartu di atas: hijau ≥ KPI, merah &lt; KPI.</li>
 <li><b>Closing Rate</b> = Closing ÷ Lead Real. Pada rekap per CS, hijau jika mencapai standar KPI CS, merah jika di bawahnya.</li>
 <li>Klik judul kolom untuk mengurutkan, ketik di kotak cari untuk menyaring baris.</li></ul></details>
 
@@ -2170,7 +2168,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
     <div class="lap-pane" id="lapPane-crm">
       <div class="lap-print-title">💌 CRM</div>
       <details class="lap-how laporan-noprint"><summary>📖 Cara membaca laporan CRM</summary><ul>
-        <li><b>Closing (Repeat Order)</b> = jumlah closing hasil broadcast. <b>Closing/BC</b> = Closing ÷ total broadcast (D0+D1+D7+D14).</li>
+        <li><b>Closing (Repeat Order)</b> = jumlah closing hasil broadcast. <b>Closing/BC</b> = Closing ÷ total broadcast (D0+D1+D7+D14+D21).</li>
         <li><b>Repeat Order vs D1</b> = Closing ÷ Broadcast D1. <b>Omzet/Closing</b> = rata-rata nilai tiap closing.</li>
         <li>Pilih nama CRM di bawah (atau klik baris tabel) untuk fokus ke satu CRM. Pilih "Semua CRM" untuk kembali.</li>
         <li>Teks ▲ / ▼ di kartu = perubahan dibanding periode sebelumnya dengan jumlah hari yang sama.</li></ul></details>
@@ -2192,7 +2190,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
       </div>
 
       <div class="chart-card" style="margin-bottom:16px;">
-        <div class="panel-title" style="margin-bottom:6px;">🧭 Alur Broadcast — D0 sampai D14</div>
+        <div class="panel-title" style="margin-bottom:6px;">🧭 Alur Broadcast — D0 sampai D21</div>
         <div id="lapCrmFunnel"></div>
       </div>
 
@@ -2201,7 +2199,7 @@ document.addEventListener('DOMContentLoaded',function(){if(!TOKEN)showGate()});
         <div class="table-scroll">
           <table>
             <thead><tr>
-              <th>CRM</th><th>Hari Input</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>Total Broadcast</th><th>Closing</th><th>Closing/BC</th><th>Repeat Order (vs D1)</th><th>Omzet</th><th>Omzet/Closing</th><th>Potensial</th>
+              <th>CRM</th><th>Hari Input</th><th>D0</th><th>D1</th><th>D7</th><th>D14</th><th>D21</th><th>Total Broadcast</th><th>Closing</th><th>Closing/BC</th><th>Repeat Order (vs D1)</th><th>Omzet</th><th>Omzet/Closing</th><th>Potensial</th>
             </tr></thead>
             <tbody id="lapCrmTable"></tbody>
           </table>
@@ -3727,7 +3725,7 @@ function renderOverviewCrm(range){
   try{ payVarPanel('ovCrmPay', [], rows, {noCs:true, noVar:true, title:'💳 % Transfer — CRM', desc:'Persentase pembayaran Transfer (TF) vs COD dari closing CRM per CRM.'}); }catch(e){ console.warn('payVar CRM:',e); }
   const fun = document.getElementById('ovCrmFunnel');
   if(fun){
-    const st = [['D0',tot.d0,'--green'],['D1',tot.d1,'--blue'],['D7',tot.d7,'--purple'],['D14',tot.d14,'--yellow']];
+    const st = [['D0',tot.d0,'--green'],['D1',tot.d1,'--blue'],['D7',tot.d7,'--purple'],['D14',tot.d14,'--yellow'],['D21',tot.d21,'--teal']];
     const mx = Math.max(1,...st.map(x=>x[1]));
     fun.innerHTML = tot.bc>0 ? st.map(x=>'<div class="lap-fun-row"><b>'+x[0]+'</b><div class="lap-fun-bar"><i style="width:'+(x[1]/mx*100).toFixed(1)+'%;background:var('+x[2]+')"></i></div><span>'+num(x[1])+' · '+pctFmt(x[1]/tot.bc*100)+'</span></div>').join('')+
       '<div class="muted-note" style="margin-top:6px;">'+num(tot.closing)+' closing dari '+num(tot.bc)+' broadcast ('+pctFmt(tot.cbc)+')'+(tot.d1>0?' · repeat order '+pctFmt(tot.ro)+' dari D1':'')+'.</div>'
@@ -3739,9 +3737,9 @@ function renderOverviewCrm(range){
   const list = Object.keys(by).map(k=>({name:k, a:crmAgg(by[k])})).sort((x,y)=>y.a.omzet-x.a.omzet);
   const tb = document.getElementById('ovCrmTable');
   if(tb){
-    const line = (n,a,b)=> '<tr'+(b?' style="font-weight:700;border-top:1px solid var(--line);"':'')+'><td>'+n+'</td><td>'+a.days.size+'</td><td>'+num(a.d0)+'</td><td>'+num(a.d1)+'</td><td>'+num(a.d7)+'</td><td>'+num(a.d14)+'</td><td><b>'+num(a.bc)+'</b></td><td>'+num(a.closing)+'</td><td>'+pctFmt(a.cbc)+'</td><td>'+pctFmt(a.ro)+'</td><td>'+rupiah(a.omzet)+'</td><td>'+(a.opc==null?'-':rupiah(a.opc))+'</td><td>'+num(a.potensial)+'</td></tr>';
+    const line = (n,a,b)=> '<tr'+(b?' style="font-weight:700;border-top:1px solid var(--line);"':'')+'><td>'+n+'</td><td>'+a.days.size+'</td><td>'+num(a.d0)+'</td><td>'+num(a.d1)+'</td><td>'+num(a.d7)+'</td><td>'+num(a.d14)+'</td><td>'+num(a.d21)+'</td><td><b>'+num(a.bc)+'</b></td><td>'+num(a.closing)+'</td><td>'+pctFmt(a.cbc)+'</td><td>'+pctFmt(a.ro)+'</td><td>'+rupiah(a.omzet)+'</td><td>'+(a.opc==null?'-':rupiah(a.opc))+'</td><td>'+num(a.potensial)+'</td></tr>';
     tb.innerHTML = list.length ? list.map(x=>line('<span class="tag blue">'+escapeHtml(x.name)+'</span>',x.a,false)).join('')+line('TOTAL',tot,true)
-      : '<tr><td colspan="13" class="muted-note">Belum ada data CRM pada periode ini.</td></tr>';
+      : '<tr><td colspan="14" class="muted-note">Belum ada data CRM pada periode ini.</td></tr>';
   }
 
   const kw = document.getElementById('ovCrmKendala');
@@ -3862,12 +3860,12 @@ function renderOvInsights(range, accs){
 
   /* 8. CRM drop-off & pipeline */
   const crm={}; CRM_DATA.filter(r=>csRowInRange(r.tanggal,range)).forEach(r=>{
-    const o=crm[r.crm]||(crm[r.crm]={d0:0,d1:0,d7:0,d14:0,cl:0,om:0,pot:0});
-    o.d0+=crmNum(r.d0);o.d1+=crmNum(r.d1);o.d7+=crmNum(r.d7);o.d14+=crmNum(r.d14);o.cl+=crmNum(r.closing);o.om+=crmNum(r.omzet);o.pot+=crmNum(r.potensial);});
+    const o=crm[r.crm]||(crm[r.crm]={d0:0,d1:0,d7:0,d14:0,d21:0,cl:0,om:0,pot:0});
+    o.d0+=crmNum(r.d0);o.d1+=crmNum(r.d1);o.d7+=crmNum(r.d7);o.d14+=crmNum(r.d14);o.d21+=crmNum(r.d21);o.cl+=crmNum(r.closing);o.om+=crmNum(r.omzet);o.pot+=crmNum(r.potensial);});
   const rt=(a,b)=>b>0?ovPct(a/b*100):'–';
-  ovSet('ovInsCrm', ovTable(['CRM','D0','D1 (% D0)','D7 (% D0)','D14 (% D0)','Closing / BC','Omzet','Potensial','Omzet vs Potensial'],
-    Object.keys(crm).sort((a,b)=>crm[b].om-crm[a].om).map(n=>{const o=crm[n],bc=o.d0+o.d1+o.d7+o.d14;
-      return [ovEsc(n),num(o.d0),num(o.d1)+' <span class="muted">'+rt(o.d1,o.d0)+'</span>',num(o.d7)+' <span class="muted">'+rt(o.d7,o.d0)+'</span>',num(o.d14)+' <span class="muted">'+rt(o.d14,o.d0)+'</span>',rt(o.cl,bc),rupiah(o.om),rupiah(o.pot),rt(o.om,o.pot)];})));
+  ovSet('ovInsCrm', ovTable(['CRM','D0','D1 (% D0)','D7 (% D0)','D14 (% D0)','D21 (% D0)','Closing / BC','Omzet','Potensial','Omzet vs Potensial'],
+    Object.keys(crm).sort((a,b)=>crm[b].om-crm[a].om).map(n=>{const o=crm[n],bc=o.d0+o.d1+o.d7+o.d14+o.d21;
+      return [ovEsc(n),num(o.d0),num(o.d1)+' <span class="muted">'+rt(o.d1,o.d0)+'</span>',num(o.d7)+' <span class="muted">'+rt(o.d7,o.d0)+'</span>',num(o.d14)+' <span class="muted">'+rt(o.d14,o.d0)+'</span>',num(o.d21)+' <span class="muted">'+rt(o.d21,o.d0)+'</span>',rt(o.cl,bc),rupiah(o.om),rupiah(o.pot),rt(o.om,o.pot)];})));
 
   /* 9. Pola hari dalam seminggu (90 hari terakhir) */
   const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'], dw=HR.map(()=>({n:0,b:0,r:0,cr:0,cc:0}));
@@ -4605,7 +4603,7 @@ function renderLaporanCrm(range){
   // ---- Alur broadcast ----
   const fun = document.getElementById('lapCrmFunnel');
   if(fun){
-    const st = [['D0',tot.d0,'--green'],['D1',tot.d1,'--blue'],['D7',tot.d7,'--purple'],['D14',tot.d14,'--yellow']];
+    const st = [['D0',tot.d0,'--green'],['D1',tot.d1,'--blue'],['D7',tot.d7,'--purple'],['D14',tot.d14,'--yellow'],['D21',tot.d21,'--teal']];
     const mx = Math.max(1,...st.map(x=>x[1]));
     fun.innerHTML = tot.bc>0 ? st.map(x=>'<div class="lap-fun-row"><b>'+x[0]+'</b><div class="lap-fun-bar"><i style="width:'+(x[1]/mx*100).toFixed(1)+'%;background:var('+x[2]+')"></i></div><span>'+num(x[1])+' · '+pctFmt(x[1]/tot.bc*100)+'</span></div>').join('')+
       '<div class="muted-note" style="margin-top:6px;">'+num(tot.closing)+' closing dari '+num(tot.bc)+' broadcast ('+pctFmt(tot.cbc)+')'+(tot.d1>0?' · repeat order '+pctFmt(tot.ro)+' dari D1':'')+'.</div>'
@@ -4619,9 +4617,9 @@ function renderLaporanCrm(range){
   const totAll = crmAgg(inR);
   const tb = document.getElementById('lapCrmTable');
   if(tb){
-    const line = (n,a,b,raw)=> '<tr'+(b?' style="font-weight:700;"':' data-crm="'+escapeHtml(raw)+'"')+(!b&&raw===sel?' class="lap-sel"':'')+'><td>'+n+'</td><td>'+a.days.size+'</td><td>'+num(a.d0)+'</td><td>'+num(a.d1)+'</td><td>'+num(a.d7)+'</td><td>'+num(a.d14)+'</td><td><b>'+num(a.bc)+'</b></td><td>'+num(a.closing)+'</td><td>'+pctFmt(a.cbc)+'</td><td>'+pctFmt(a.ro)+'</td><td>'+rupiah(a.omzet)+'</td><td>'+(a.opc==null?'-':rupiah(a.opc))+'</td><td>'+num(a.potensial)+'</td></tr>';
+    const line = (n,a,b,raw)=> '<tr'+(b?' style="font-weight:700;"':' data-crm="'+escapeHtml(raw)+'"')+(!b&&raw===sel?' class="lap-sel"':'')+'><td>'+n+'</td><td>'+a.days.size+'</td><td>'+num(a.d0)+'</td><td>'+num(a.d1)+'</td><td>'+num(a.d7)+'</td><td>'+num(a.d14)+'</td><td>'+num(a.d21)+'</td><td><b>'+num(a.bc)+'</b></td><td>'+num(a.closing)+'</td><td>'+pctFmt(a.cbc)+'</td><td>'+pctFmt(a.ro)+'</td><td>'+rupiah(a.omzet)+'</td><td>'+(a.opc==null?'-':rupiah(a.opc))+'</td><td>'+num(a.potensial)+'</td></tr>';
     tb.innerHTML = list.length ? list.map(x=>line(escapeHtml(x.name),x.a,false,x.name)).join('')+line('Total',totAll,true,'')
-      : '<tr><td colspan="13" class="muted-note">Belum ada data CRM pada periode ini.</td></tr>';
+      : '<tr><td colspan="14" class="muted-note">Belum ada data CRM pada periode ini.</td></tr>';
   }
 
   // ---- Sorotan ----
@@ -4637,7 +4635,7 @@ function renderLaporanCrm(range){
         const byRate = list.filter(x=>x.a.cbc!=null).sort((x,y)=>y.a.cbc-x.a.cbc)[0];
         if(byRate) li.push('Closing per broadcast terbaik: <b>'+escapeHtml(byRate.name)+'</b> ('+pctFmt(byRate.a.cbc)+').');
       }
-      const stage=[['D0',tot.d0],['D1',tot.d1],['D7',tot.d7],['D14',tot.d14]];
+      const stage=[['D0',tot.d0],['D1',tot.d1],['D7',tot.d7],['D14',tot.d14],['D21',tot.d21]];
       if(tot.bc>0){ const top=stage.slice().sort((x,y)=>y[1]-x[1])[0]; li.push('Broadcast terbanyak di tahap <b>'+top[0]+'</b> ('+num(top[1])+', '+pctFmt(top[1]/tot.bc*100)+' dari total).'); }
       if(tot.potensial>0) li.push('Ada <b>'+num(tot.potensial)+'</b> customer potensial yang bisa ditindaklanjuti.');
       ins.innerHTML = '<ul style="margin:0;padding-left:18px;line-height:1.7;font-size:13px;">'+li.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
@@ -4660,9 +4658,9 @@ function renderLaporanCrm(range){
     const days = datesIn(range), labels = trendLabels(range);
     const idx = {}; days.forEach((d,i)=> idx[fmtISO(d)] = i);
     const z = ()=> days.map(()=>0);
-    const om=z(), cl=z(), d0=z(), d1=z(), d7=z(), d14=z();
+    const om=z(), cl=z(), d0=z(), d1=z(), d7=z(), d14=z(), d21=z();
     rows.forEach(r=>{ const i = idx[crmDayKey(r.tanggal)]; if(i==null) return;
-      om[i]+=crmNum(r.omzet); cl[i]+=crmNum(r.closing); d0[i]+=crmNum(r.d0); d1[i]+=crmNum(r.d1); d7[i]+=crmNum(r.d7); d14[i]+=crmNum(r.d14); });
+      om[i]+=crmNum(r.omzet); cl[i]+=crmNum(r.closing); d0[i]+=crmNum(r.d0); d1[i]+=crmNum(r.d1); d7[i]+=crmNum(r.d7); d14[i]+=crmNum(r.d14); d21[i]+=crmNum(r.d21); });
     if(chartReg['lapCrmTrendChart']){ chartReg['lapCrmTrendChart'].destroy(); delete chartReg['lapCrmTrendChart']; }
     const col = (v,f)=> cssVar(v)||f;
     const common = { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
@@ -4678,7 +4676,7 @@ function renderLaporanCrm(range){
     } else {
       const ds = (l,d,c)=>({ type:'bar', label:l, data:d, backgroundColor:c, stack:'bc', borderRadius:2 });
       chartReg['lapCrmTrendChart'] = new Chart(cv, { data:{ labels, datasets:[
-        ds('D0',d0,col('--green','#2FBE82')), ds('D1',d1,col('--blue','#4C8DFF')), ds('D7',d7,col('--purple','#8B5CF6')), ds('D14',d14,col('--yellow','#E8B931')) ]},
+        ds('D0',d0,col('--green','#2FBE82')), ds('D1',d1,col('--blue','#4C8DFF')), ds('D7',d7,col('--purple','#8B5CF6')), ds('D14',d14,col('--yellow','#E8B931')), ds('D21',d21,col('--teal','#14B8A6')) ]},
         options:Object.assign({}, common, { scales:{ x:Object.assign({stacked:true},xs), y:Object.assign({stacked:true},ys(v=>num(v))) } }) });
     }
   }
@@ -4745,7 +4743,7 @@ const LAP_GLOSS = {
   'Tidak Real':'Lead yang dinilai tidak valid oleh CS','Tidak Closing':'Lead real yang tidak jadi closing',
   'CPL':'Biaya per lead = spending ÷ jumlah lead','CPP':'Biaya per pembelian = spending ÷ closing','ROAS':'Omzet ÷ spending iklan',
   'Spending':'Biaya iklan termasuk PPN','vs Target':'Selisih capaian terhadap target','Hari Input':'Jumlah hari yang sudah diinput',
-  'D0':'Broadcast tahap D0','D1':'Broadcast tahap D1','D7':'Broadcast tahap D7','D14':'Broadcast tahap D14','Potensial':'Customer potensial untuk ditindaklanjuti'
+  'D0':'Broadcast tahap D0','D1':'Broadcast tahap D1','D7':'Broadcast tahap D7','D14':'Broadcast tahap D14','D21':'Broadcast tahap D21','Potensial':'Customer potensial untuk ditindaklanjuti'
 };
 function lapEnhanceTables(){
   document.querySelectorAll('#laporanReportArea table').forEach(tb=>{
@@ -5551,7 +5549,7 @@ document.getElementById('advMetricSelect').addEventListener('change', ()=>{
 });
 
 /* ============== INPUT MANUAL (1 panel per advertiser) ============== */
-let ROAS_GABUNGAN_KPI = 2.1; // patokan KPI ROAS — minimal 2.1x (bisa diubah di menu Target Omzet → Patokan KPI)
+let ROAS_GABUNGAN_KPI = 2.1; // patokan KPI ROAS — minimal 2.1x (bisa diubah di menu Target → Patokan KPI)
 let CS_CLOSING_RATE_KPI = 75; // standar KPI closing rate CS — minimal 75%
 const REMINDER_PACE_KPI = 30; // % minimal budget hari ini terpakai dari target harian (dicek manual di sore hari)
 
@@ -6309,18 +6307,27 @@ function upsertTarget(ss, data){
   }
 }
 
-// Sheet "CRM" = data harian tiap CRM: tanggal | crm | d0 | d1 | d7 | d14 | closing | omzet | potensial | kendala | repeatorder | brand | tf | cod
+// Sheet "CRM" = data harian tiap CRM: tanggal | crm | d0 | d1 | d7 | d14 | d21 | closing | omzet | potensial | kendala | repeatorder | brand | tf | cod
 // 1 baris per (tanggal + nama CRM). Kirim hapus:true untuk menghapus baris.
 function upsertCrm(ss, data){
   var sh = ss.getSheetByName('CRM');
   if(!sh) return;
   var rows = sh.getDataRange().getValues();
   var crm = String(data.crm).trim().toLowerCase();
-  var vals = [data.tanggal, data.crm, data.d0, data.d1, data.d7, data.d14, data.closing, data.omzet, data.potensial, data.kendala || '', data.repeatorder || 0, data.brand || '', data.tf || 0, data.cod || 0];
+  var vals = [data.tanggal, data.crm, data.d0, data.d1, data.d7, data.d14, data.d21 || 0, data.closing, data.omzet, data.potensial, data.kendala || '', data.repeatorder || 0, data.brand || '', data.tf || 0, data.cod || 0];
+  // d21 ada di kolom G. Sheet lama digeser otomatis sekali saja, data ikut bergeser bersama judulnya
+  var head = rows[0].map(function(h){ return String(h).toLowerCase().trim(); });
+  if(head[6] !== 'd21'){
+    var lama = head.indexOf('d21');
+    if(lama < 0){ sh.insertColumnAfter(6); sh.getRange(1,7).setValue('d21'); }
+    else sh.moveColumns(sh.getRange(1,lama+1), 7);
+    rows = sh.getDataRange().getValues();
+  }
   for(var i=1;i<rows.length;i++){
-    if(formatCellDate(rows[i][0]) === String(data.tanggal).trim() && String(rows[i][1]).trim().toLowerCase() === crm && String(rows[i][11]||'').trim().toLowerCase() === String(data.brand||'').trim().toLowerCase()){
+    if(formatCellDate(rows[i][0]) === String(data.tanggal).trim() && String(rows[i][1]).trim().toLowerCase() === crm && String(rows[i][12]||'').trim().toLowerCase() === String(data.brand||'').trim().toLowerCase()){
       if(data.hapus){ sh.deleteRow(i+1); return; }
-      sh.getRange(i+1,1,1,14).setValues([vals]);
+      if(data.d21 === undefined) vals[6] = rows[i][6]; // dashboard versi lama: jangan timpa D21
+      sh.getRange(i+1,1,1,15).setValues([vals]);
       return;
     }
   }
@@ -6503,7 +6510,7 @@ function jsonOutput(obj){
 //                 (varian berisi teks seperti "30 kapsul:5|60 kapsul:3" = jumlah botol per varian)
 // Sheet "CSTidakReal"    → kolom: tanggal | cs | advertiser | kategori | jumlah
 // Sheet "CSTidakClosing" → kolom: tanggal | cs | advertiser | kategori | jumlah
-// Sheet "CRM"    → kolom: tanggal | crm | d0 | d1 | d7 | d14 | closing | omzet | potensial | kendala | repeatorder | brand | tf | cod
+// Sheet "CRM"    → kolom: tanggal | crm | d0 | d1 | d7 | d14 | d21 | closing | omzet | potensial | kendala | repeatorder | brand | tf | cod
 // Sheet "Pengaturan" → kolom: jenis | data1 | data2 | data3 | data4 | data5
 //                  (GABUNGAN AkunWL, AkunHistori, Target, CSRoster, CSKategoriTidakReal,
 //                  CSKategoriTidakClosing — otomatis terisi/update dari dashboard; lihat
@@ -7202,23 +7209,25 @@ function escapeHtml(str){
   return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
-/* ============== CRM: broadcast D0/D1/D7/D14, closing, omzet, potensial, kendala ============== */
+/* ============== CRM: broadcast D0/D1/D7/D14/D21, closing, omzet, potensial, kendala ============== */
 let CRM_LIST = [];
 let CRM_HIDDEN = []; // nama CRM yang dihapus user dari daftar — tidak dimunculkan lagi otomatis
 let CRM_DATA = []; // {crm, tanggal, d0, d1, d7, d14, closing, omzet, potensial, kendala}
 let crmActiveTab = null;
 
 function crmNum(v){ const n = parseFloat(v); return isFinite(n) ? n : 0; }
-function crmBroadcastTotal(r){ return crmNum(r.d0)+crmNum(r.d1)+crmNum(r.d7)+crmNum(r.d14); }
+function crmBroadcastTotal(r){ return crmNum(r.d0)+crmNum(r.d1)+crmNum(r.d7)+crmNum(r.d14)+crmNum(r.d21); }
 function crmSyncRosterFromData(){
   CRM_DATA.forEach(r=>{ if(r.crm && !CRM_LIST.includes(r.crm) && !CRM_HIDDEN.includes(r.crm)) CRM_LIST.push(r.crm); });
 }
 function crmApplyFromSheet(json){
   if(!Array.isArray(json.crm)) return 0;
+  const lama21 = {};
+  CRM_DATA.forEach(r=>{ lama21[r.crm+'|'+r.tanggal+'|'+(r.brand||'')] = r.d21; });
   CRM_DATA = json.crm.map(r=>({
     crm: String(r.crm||'').trim(),
     tanggal: r.tanggal||'',
-    d0: crmNum(r.d0), d1: crmNum(r.d1), d7: crmNum(r.d7), d14: crmNum(r.d14),
+    d0: crmNum(r.d0), d1: crmNum(r.d1), d7: crmNum(r.d7), d14: crmNum(r.d14), d21: crmNum(r.d21 !== undefined ? r.d21 : lama21[String(r.crm||'').trim()+'|'+(r.tanggal||'')+'|'+String(r.brand||'').trim()]),
     closing: crmNum(r.closing), omzet: crmNum(r.omzet), potensial: crmNum(r.potensial), ro: crmNum(r.closing),
     kendala: String(r.kendala||'').trim(),
     brand: String(r.brand||'').trim(),
@@ -7231,7 +7240,7 @@ function crmApplyFromSheet(json){
 }
 
 async function pushCrmRow(r){
-  return pushOneToSheet({type:'crm', crm:r.crm, tanggal:r.tanggal, d0:r.d0, d1:r.d1, d7:r.d7, d14:r.d14, closing:r.closing, omzet:r.omzet, potensial:r.potensial, repeatorder:r.closing||0, kendala:r.kendala, brand:r.brand||'', tf:r.tf||0, cod:r.cod||0});
+  return pushOneToSheet({type:'crm', crm:r.crm, tanggal:r.tanggal, d0:r.d0, d1:r.d1, d7:r.d7, d14:r.d14, d21:r.d21||0, closing:r.closing, omzet:r.omzet, potensial:r.potensial, repeatorder:r.closing||0, kendala:r.kendala, brand:r.brand||'', tf:r.tf||0, cod:r.cod||0});
 }
 async function pushCrmDelete(r){
   return pushOneToSheet({type:'crm', crm:r.crm, tanggal:r.tanggal, brand:r.brand||'', hapus:true});
@@ -7305,6 +7314,7 @@ function readCrmForm(){
     d1: crmNum(document.getElementById('crmD1').value),
     d7: crmNum(document.getElementById('crmD7').value),
     d14: crmNum(document.getElementById('crmD14').value),
+    d21: crmNum(document.getElementById('crmD21').value),
     closing: crmNum(document.getElementById('crmClosing').value),
     omzet: crmNum(document.getElementById('crmOmzet').value),
     potensial: crmNum(document.getElementById('crmPotensial').value),
@@ -7323,7 +7333,7 @@ function renderCrmInsight(){
     panel.innerHTML = '<div class="muted-note">Isi angka di atas untuk melihat insight.</div>'; return;
   }
   const rows = [];
-  rows.push('Total broadcast <b>'+num(bc)+'</b> (D0 '+num(f.d0)+' · D1 '+num(f.d1)+' · D7 '+num(f.d7)+' · D14 '+num(f.d14)+')');
+  rows.push('Total broadcast <b>'+num(bc)+'</b> (D0 '+num(f.d0)+' · D1 '+num(f.d1)+' · D7 '+num(f.d7)+' · D14 '+num(f.d14)+' · D21 '+num(f.d21)+')');
   if(bc>0) rows.push('Closing per broadcast: <b>'+pctFmt(f.closing/bc*100)+'</b> ('+num(f.closing)+' closing)');
   if(f.closing>0 && f.omzet>0) rows.push('Omzet per closing: <b>'+rupiah(f.omzet/f.closing)+'</b>');
   if(f.d1>0 && f.closing>0) rows.push('Repeat order: <b>'+pctFmt(f.closing/f.d1*100)+'</b> dari broadcast D1 ('+num(f.closing)+' RO)');
@@ -7332,7 +7342,7 @@ function renderCrmInsight(){
   if(f.kendala) rows.push('Kendala tercatat ✔');
   panel.innerHTML = '<ul style="margin:0;padding-left:18px;line-height:1.7;font-size:13px;">'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
 }
-['crmD0','crmD1','crmD7','crmD14','crmClosing','crmOmzet','crmPotensial','crmKendala','crmTf','crmCod'].forEach(id=>{
+['crmD0','crmD1','crmD7','crmD14','crmD21','crmClosing','crmOmzet','crmPotensial','crmKendala','crmTf','crmCod'].forEach(id=>{
   const el = document.getElementById(id); if(el) el.addEventListener('input', renderCrmInsight);
 });
 function updateCrmPayNote(){
@@ -7364,7 +7374,7 @@ async function saveCrmInput(){
   else { entry = Object.assign({crm, tanggal, brand}, f); CRM_DATA.push(entry); }
   saveLocalState();
   renderCrmAll();
-  ['crmD0','crmD1','crmD7','crmD14','crmClosing','crmOmzet','crmPotensial','crmKendala','crmTf','crmCod'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+  ['crmD0','crmD1','crmD7','crmD14','crmD21','crmClosing','crmOmzet','crmPotensial','crmKendala','crmTf','crmCod'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
   { const c=document.getElementById('crmCod'); if(c) delete c.dataset.manual; updateCrmPayNote(); }
   renderCrmInsight();
   setCrmMsg('crmInputMsg','Tersimpan — mengirim ke spreadsheet...','var(--muted)');
@@ -7380,8 +7390,8 @@ function renderCrmOverview(){
   const rows = CRM_DATA.filter(r=>csRowInRange(r.tanggal, range));
   const sum = (k)=> rows.reduce((a,r)=>a+crmNum(r[k]),0);
   const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
-  const tD0=sum('d0'), tD1=sum('d1'), tD7=sum('d7'), tD14=sum('d14');
-  const tBc = tD0+tD1+tD7+tD14, tClosing=sum('closing'), tOmzet=sum('omzet'), tPot=sum('potensial'), tRO=tClosing;
+  const tD0=sum('d0'), tD1=sum('d1'), tD7=sum('d7'), tD14=sum('d14'), tD21=sum('d21');
+  const tBc = tD0+tD1+tD7+tD14+tD21, tClosing=sum('closing'), tOmzet=sum('omzet'), tPot=sum('potensial'), tRO=tClosing;
   set('crmCount', rows.length+' data tercatat');
   set('crmKpiOmzet', rupiah(tOmzet)); set('crmKpiClosing', num(tClosing)); set('crmKpiPotensial', num(tPot));
   set('crmKpiBroadcast', num(tBc));
@@ -7389,23 +7399,23 @@ function renderCrmOverview(){
   set('crmKpiRO', num(tRO)); set('crmKpiROPct', tD1>0 ? pctFmt(tRO/tD1*100) : '0%');
   { const tTf=sum('tf'), tCod=sum('cod'); set('crmKpiTfPct', (tClosing>0&&(tTf>0||tCod>0)) ? pctFmt(tTf/tClosing*100) : '-'); set('crmKpiTfSub', (tTf>0||tCod>0) ? 'TF '+num(tTf)+' · COD '+num(tCod)+' dari '+num(tClosing)+' closing' : 'Belum ada data TF/COD'); }
   try{ payVarPanel('crmPayPanel', [], rows, {noCs:true, noVar:true, title:'💳 % Transfer per CRM', desc:'Persentase pembayaran Transfer (TF) vs COD dari closing CRM pada periode terpilih.'}); }catch(e){ console.warn('payVar CRM page:',e); }
-  set('crmKpiD0', num(tD0)); set('crmKpiD1', num(tD1)); set('crmKpiD7', num(tD7)); set('crmKpiD14', num(tD14));
+  set('crmKpiD0', num(tD0)); set('crmKpiD1', num(tD1)); set('crmKpiD7', num(tD7)); set('crmKpiD14', num(tD14)); set('crmKpiD21', num(tD21));
   try{ renderOtPanel('crmTargetPanel','crm',null,{omzet:tOmzet,closing:tClosing,bc:tBc,potensial:tPot},range); }catch(e){ console.warn('Target CRM:',e); }
 
   // Rekap per CRM
   const by = {};
   rows.forEach(r=>{
-    const o = by[r.crm] || (by[r.crm]={d0:0,d1:0,d7:0,d14:0,closing:0,omzet:0,potensial:0,ro:0});
-    o.d0+=r.d0; o.d1+=r.d1; o.d7+=r.d7; o.d14+=r.d14; o.closing+=r.closing; o.omzet+=r.omzet; o.potensial+=r.potensial; o.ro+=r.closing;
+    const o = by[r.crm] || (by[r.crm]={d0:0,d1:0,d7:0,d14:0,d21:0,closing:0,omzet:0,potensial:0,ro:0});
+    o.d0+=r.d0; o.d1+=r.d1; o.d7+=r.d7; o.d14+=r.d14; o.d21+=r.d21||0; o.closing+=r.closing; o.omzet+=r.omzet; o.potensial+=r.potensial; o.ro+=r.closing;
   });
   const names = Object.keys(by).sort((a,b)=>by[b].omzet-by[a].omzet);
   const tb = document.getElementById('tblCrmRekap');
   if(tb){
-    tb.innerHTML = names.length===0 ? '<tr><td colspan="11" class="muted-note">Belum ada data di periode ini.</td></tr>' :
-      names.map(n=>{ const o=by[n], bc=o.d0+o.d1+o.d7+o.d14;
-        return '<tr><td>'+escapeHtml(n)+'</td><td>'+num(o.d0)+'</td><td>'+num(o.d1)+'</td><td>'+num(o.d7)+'</td><td>'+num(o.d14)+'</td><td><b>'+num(bc)+'</b></td><td>'+num(o.closing)+'</td><td>'+rupiah(o.omzet)+'</td><td>'+num(o.potensial)+'</td><td>'+(o.d1>0?pctFmt(o.ro/o.d1*100):'-')+'</td><td>'+(bc>0?pctFmt(o.closing/bc*100):'-')+'</td></tr>';
+    tb.innerHTML = names.length===0 ? '<tr><td colspan="12" class="muted-note">Belum ada data di periode ini.</td></tr>' :
+      names.map(n=>{ const o=by[n], bc=o.d0+o.d1+o.d7+o.d14+o.d21;
+        return '<tr><td>'+escapeHtml(n)+'</td><td>'+num(o.d0)+'</td><td>'+num(o.d1)+'</td><td>'+num(o.d7)+'</td><td>'+num(o.d14)+'</td><td>'+num(o.d21)+'</td><td><b>'+num(bc)+'</b></td><td>'+num(o.closing)+'</td><td>'+rupiah(o.omzet)+'</td><td>'+num(o.potensial)+'</td><td>'+(o.d1>0?pctFmt(o.ro/o.d1*100):'-')+'</td><td>'+(bc>0?pctFmt(o.closing/bc*100):'-')+'</td></tr>';
       }).join('') +
-      '<tr style="font-weight:700;"><td>Total</td><td>'+num(tD0)+'</td><td>'+num(tD1)+'</td><td>'+num(tD7)+'</td><td>'+num(tD14)+'</td><td>'+num(tBc)+'</td><td>'+num(tClosing)+'</td><td>'+rupiah(tOmzet)+'</td><td>'+num(tPot)+'</td><td>'+(tD1>0?pctFmt(tRO/tD1*100):'-')+'</td><td>'+(tBc>0?pctFmt(tClosing/tBc*100):'-')+'</td></tr>';
+      '<tr style="font-weight:700;"><td>Total</td><td>'+num(tD0)+'</td><td>'+num(tD1)+'</td><td>'+num(tD7)+'</td><td>'+num(tD14)+'</td><td>'+num(tD21)+'</td><td>'+num(tBc)+'</td><td>'+num(tClosing)+'</td><td>'+rupiah(tOmzet)+'</td><td>'+num(tPot)+'</td><td>'+(tD1>0?pctFmt(tRO/tD1*100):'-')+'</td><td>'+(tBc>0?pctFmt(tClosing/tBc*100):'-')+'</td></tr>';
   }
 
   // Insight overview
@@ -7415,7 +7425,7 @@ function renderCrmOverview(){
     else {
       const li = [];
       li.push('Periode ini ada <b>'+num(tBc)+'</b> broadcast dengan hasil <b>'+num(tClosing)+'</b> closing dan omzet <b>'+rupiah(tOmzet)+'</b>'+(tBc>0?' (closing per broadcast '+pctFmt(tClosing/tBc*100)+')':'')+'.');
-      const stage = [['D0',tD0],['D1',tD1],['D7',tD7],['D14',tD14]];
+      const stage = [['D0',tD0],['D1',tD1],['D7',tD7],['D14',tD14],['D21',tD21]];
       if(tBc>0){ const top = stage.slice().sort((a,b)=>b[1]-a[1])[0]; li.push('Broadcast terbanyak di tahap <b>'+top[0]+'</b> ('+num(top[1])+', '+pctFmt(top[1]/tBc*100)+' dari total).'); }
       if(tClosing>0 && tOmzet>0) li.push('Rata-rata omzet per closing <b>'+rupiah(tOmzet/tClosing)+'</b>.');
       if(tD1>0 && tRO>0) li.push('Repeat order <b>'+num(tRO)+'</b> = <b>'+pctFmt(tRO/tD1*100)+'</b> dari total broadcast D1.');
@@ -7443,8 +7453,8 @@ function renderCrmHistory(){
   if(lab) lab.textContent = crmActiveTab ? '— '+crmActiveTab : '';
   const rows = CRM_DATA.filter(r=>(!crmActiveTab || r.crm===crmActiveTab) && csRowInRange(r.tanggal, range))
     .sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
-  tb.innerHTML = rows.length===0 ? '<tr><td colspan="14" class="muted-note">Belum ada data untuk CRM &amp; periode ini.</td></tr>' :
-    rows.map(r=>'<tr><td>'+escapeHtml(r.tanggal)+'</td><td>'+escapeHtml(r.crm)+'</td><td>'+num(r.d0)+'</td><td>'+num(r.d1)+'</td><td>'+num(r.d7)+'</td><td>'+num(r.d14)+'</td><td>'+num(r.closing)+'</td><td>'+rupiah(r.omzet)+'</td><td>'+num(r.potensial)+'</td><td>'+(r.d1>0?pctFmt(crmNum(r.closing)/r.d1*100):'-')+'</td><td>'+((r.tf||r.cod)?num(r.tf||0)+' / '+num(r.cod||0):'-')+'</td><td>'+((crmNum(r.closing)>0&&(r.tf||r.cod))?pctFmt((r.tf||0)/crmNum(r.closing)*100):'-')+'</td><td style="max-width:260px;white-space:pre-wrap;">'+escapeHtml(r.kendala||'')+'</td><td><button class="btn" data-crm-del="'+escapeHtml(r.crm)+'|'+escapeHtml(r.tanggal)+'|'+escapeHtml(r.brand||'')+'" style="padding:3px 9px;">Hapus</button></td></tr>').join('');
+  tb.innerHTML = rows.length===0 ? '<tr><td colspan="15" class="muted-note">Belum ada data untuk CRM &amp; periode ini.</td></tr>' :
+    rows.map(r=>'<tr><td>'+escapeHtml(r.tanggal)+'</td><td>'+escapeHtml(r.crm)+'</td><td>'+num(r.d0)+'</td><td>'+num(r.d1)+'</td><td>'+num(r.d7)+'</td><td>'+num(r.d14)+'</td><td>'+num(r.d21||0)+'</td><td>'+num(r.closing)+'</td><td>'+rupiah(r.omzet)+'</td><td>'+num(r.potensial)+'</td><td>'+(r.d1>0?pctFmt(crmNum(r.closing)/r.d1*100):'-')+'</td><td>'+((r.tf||r.cod)?num(r.tf||0)+' / '+num(r.cod||0):'-')+'</td><td>'+((crmNum(r.closing)>0&&(r.tf||r.cod))?pctFmt((r.tf||0)/crmNum(r.closing)*100):'-')+'</td><td style="max-width:260px;white-space:pre-wrap;">'+escapeHtml(r.kendala||'')+'</td><td><button class="btn" data-crm-del="'+escapeHtml(r.crm)+'|'+escapeHtml(r.tanggal)+'|'+escapeHtml(r.brand||'')+'" style="padding:3px 9px;">Hapus</button></td></tr>').join('');
   tb.querySelectorAll('[data-crm-del]').forEach(b=>{
     b.onclick = async ()=>{
       const [c,t,br=''] = b.getAttribute('data-crm-del').split('|');
@@ -7465,14 +7475,14 @@ function crmDayKey(t){
   return isNaN(d) ? x : fmtISO(d);
 }
 function crmAgg(rows){
-  const o = {d0:0,d1:0,d7:0,d14:0,closing:0,omzet:0,potensial:0,days:new Set(),kendala:0};
+  const o = {d0:0,d1:0,d7:0,d14:0,d21:0,closing:0,omzet:0,potensial:0,days:new Set(),kendala:0};
   rows.forEach(r=>{
-    o.d0+=crmNum(r.d0); o.d1+=crmNum(r.d1); o.d7+=crmNum(r.d7); o.d14+=crmNum(r.d14);
+    o.d0+=crmNum(r.d0); o.d1+=crmNum(r.d1); o.d7+=crmNum(r.d7); o.d14+=crmNum(r.d14);o.d21+=crmNum(r.d21);
     o.closing+=crmNum(r.closing); o.omzet+=crmNum(r.omzet); o.potensial+=crmNum(r.potensial);
     o.days.add(crmDayKey(r.tanggal));
     if(r.kendala) o.kendala++;
   });
-  o.bc = o.d0+o.d1+o.d7+o.d14;
+  o.bc = o.d0+o.d1+o.d7+o.d14+o.d21;
   o.ro  = o.d1>0 ? o.closing/o.d1*100 : null;
   o.cbc = o.bc>0 ? o.closing/o.bc*100 : null;
   o.opc = o.closing>0 ? o.omzet/o.closing : null;
@@ -7558,7 +7568,7 @@ function renderCrmPerson(){
   const pctActive = lenDays>0 ? a.days.size/lenDays*100 : 0;
   const k2 = [
     crmKpiCard('blue','Total Broadcast', num(a.bc),
-      'D0 '+num(a.d0)+' · D1 '+num(a.d1)+' · D7 '+num(a.d7)+' · D14 '+num(a.d14)+
+      'D0 '+num(a.d0)+' · D1 '+num(a.d1)+' · D7 '+num(a.d7)+' · D14 '+num(a.d14)+' · D21 '+num(a.d21)+
       (multi ? '<br>'+crmDeltaHtml(a.bc, avgBc, 'vs rata-rata tim') : '')),
     crmKpiCard('green','Closing / Broadcast', a.cbc==null?'-':pctFmt(a.cbc),
       multi && a.cbc!=null && tot.cbc!=null ? 'Rata-rata tim '+pctFmt(tot.cbc) : ''),
@@ -7639,7 +7649,7 @@ function renderCrmPerson(){
     if(dO!=null) li.push('Dibanding periode sebelumnya, omzet '+(dO>=0?'<b class="crm-up">naik '+pctFmt(dO)+'</b>':'<b class="crm-down">turun '+pctFmt(Math.abs(dO))+'</b>')+' ('+rupiah(prev.omzet)+' → '+rupiah(a.omzet)+').');
   }
   if(a.bc>0){
-    const st = [['D0',a.d0],['D1',a.d1],['D7',a.d7],['D14',a.d14]].sort((x,y)=>y[1]-x[1])[0];
+    const st = [['D0',a.d0],['D1',a.d1],['D7',a.d7],['D14',a.d14],['D21',a.d21]].sort((x,y)=>y[1]-x[1])[0];
     li.push('Broadcast terbanyak di tahap <b>'+st[0]+'</b> ('+num(st[1])+', '+pctFmt(st[1]/a.bc*100)+' dari total miliknya).');
   }
   if(a.ro!=null) li.push('Repeat order <b>'+pctFmt(a.ro)+'</b> dari broadcast D1'+(multi && tot.ro!=null ? ' (rata-rata tim '+pctFmt(tot.ro)+')':'')+'.');
@@ -7762,7 +7772,7 @@ function buildOtPanel(o){
   const c1='<div class="insight-mini-card">'+
     '<div class="insight-mini-head"><span class="insight-mini-title">💰 Total Omzet</span></div>'+
     '<div class="insight-mini-value">'+rupiah(o.omzet)+'</div>'+
-    '<div class="insight-mini-target">'+(T>0?'Target: '+rupiah(T)+' ('+pct.toFixed(1)+'% tercapai)':(o.targetNote||'Target omzet belum diatur (isi di menu Target Omzet)'))+'</div>'+
+    '<div class="insight-mini-target">'+(T>0?'Target: '+rupiah(T)+' ('+pct.toFixed(1)+'% tercapai)':(o.targetNote||'Target omzet belum diatur (isi di menu Target)'))+'</div>'+
     '<div class="insight-progress-track"><div class="insight-progress-fill'+(pct>100?' over':'')+'" style="width:'+Math.min(pct,100)+'%;"></div></div>'+
     '<div class="insight-mini-foot"><span>Sisa menuju target</span><span class="v '+(T>0?(sisa>0?'bad':'good'):'')+'">'+(T>0?(sisa>0?rupiah(sisa)+' lagi':'Tercapai'):'-')+'</span></div>'+
   '</div>';
@@ -7977,7 +7987,7 @@ function renderOmzetTargets(){
   const mi=document.getElementById('otMonth');
   if(mi && !mi._otBound){
     mi._otBound=true;
-    mi.addEventListener('change',()=>{ if(mi.value){ OT_MONTH=mi.value; renderOmzetTargets(); } });
+    mi.addEventListener('change',()=>{ if(mi.value){ OT_MONTH=mi.value; const [ty,tm]=OT_MONTH.split('-').map(Number); activeEditYear=ty; activeEditMonth=tm; renderMonthPicker(); renderTargetRowsMonthly(); renderCopyFromSelect(); renderOmzetTargets(); } });
     document.getElementById('otCopyAll').addEventListener('click', async ()=>{
       const [yy,mm]=OT_MONTH.split('-').map(Number), pm=mm===1?12:mm-1, py=mm===1?yy-1:yy;
       let n=0; const pend=[];
@@ -7998,7 +8008,7 @@ let CSDL_HIDDEN = [];
 let CSDL_DATA = []; // {tanggal, cs, brand, followup, closing, omzet}
 let csdlActiveTab = null;
 
-let CSDL_CLOSING_RATE_TARGET = 10; // target closing rate CS DL (%) — bisa diubah di menu Target Omzet → Patokan KPI
+let CSDL_CLOSING_RATE_TARGET = 10; // target closing rate CS DL (%) — bisa diubah di menu Target → Patokan KPI
 // Hari kerja = jumlah kombinasi (CS DL + tanggal) yang punya input follow-up/closing
 function csdlHariKerja(rows){ const st=new Set(); rows.forEach(r=>{ if(crmNum(r.followup)>0||crmNum(r.closing)>0) st.add(r.cs+'|'+String(r.tanggal).slice(0,10)); }); return st.size; }
 const csdlAvg = v => v==null ? '-' : v.toFixed(1).replace('.',',');
@@ -9633,7 +9643,7 @@ function buildCrmReportText(){
     const L = [];
     if(reportState.showCrmOmzet)   L.push(ind+'Omzet          : '+rupiah(o.omzet));
     if(reportState.showCrmBc)      L.push(ind+'Broadcast      : '+num(o.bc));
-    if(reportState.showCrmStages)  L.push(ind+'D0/D1/D7/D14   : '+num(o.d0)+' / '+num(o.d1)+' / '+num(o.d7)+' / '+num(o.d14));
+    if(reportState.showCrmStages)  L.push(ind+'D0/D1/D7/D14/D21 : '+num(o.d0)+' / '+num(o.d1)+' / '+num(o.d7)+' / '+num(o.d14)+' / '+num(o.d21));
     if(reportState.showCrmClosing) L.push(ind+'Closing        : '+num(o.closing));
     if(reportState.showCrmRo)      L.push(ind+'% Repeat Order : '+(o.ro==null?'-':pctFmt(o.ro)));
     if(reportState.showCrmCbc)     L.push(ind+'Closing / BC   : '+(o.cbc==null?'-':pctFmt(o.cbc)));
@@ -9970,7 +9980,7 @@ function openReportModal(){
           <div class="toggle-group">
             <div class="toggle-chip ${reportState.showCrmOmzet?'on':''}" data-key="showCrmOmzet">💰 Omzet</div>
             <div class="toggle-chip ${reportState.showCrmBc?'on':''}" data-key="showCrmBc">📣 Broadcast</div>
-            <div class="toggle-chip ${reportState.showCrmStages?'on':''}" data-key="showCrmStages">🗓️ Rincian D0–D14</div>
+            <div class="toggle-chip ${reportState.showCrmStages?'on':''}" data-key="showCrmStages">🗓️ Rincian D0–D21</div>
             <div class="toggle-chip ${reportState.showCrmClosing?'on':''}" data-key="showCrmClosing">✅ Closing</div>
             <div class="toggle-chip ${reportState.showCrmRo?'on':''}" data-key="showCrmRo">🔁 % Repeat Order</div>
             <div class="toggle-chip ${reportState.showCrmCbc?'on':''}" data-key="showCrmCbc">📈 Closing / BC</div>
@@ -10967,7 +10977,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
     const omzet=sum(cs,'omzet'), closing=sum(cs,'hasilClosing'), real=sum(cs,'leadReal'), oo=sum(cs,'leadOO'), tf=sum(cs,'tf'), cod=sum(cs,'cod');
     const vmap={}; cs.forEach(r=>{ const v=r.varian||{}; Object.keys(v).forEach(k=>{ vmap[k]=(vmap[k]||0)+(Number(v[k])||0); }); });
     const cOmzet=sum(crm,'omzet'), cClosing=sum(crm,'closing'), cPot=sum(crm,'potensial'), cTf=sum(crm,'tf'), cCod=sum(crm,'cod');
-    const bc=sum(crm,'d0')+sum(crm,'d1')+sum(crm,'d7')+sum(crm,'d14'), d1=sum(crm,'d1');
+    const bc=sum(crm,'d0')+sum(crm,'d1')+sum(crm,'d7')+sum(crm,'d14')+sum(crm,'d21'), d1=sum(crm,'d1');
     const lb=b.name===null?[]:Object.values(LB).filter(r=>r.brand===b.name&&csRowInRange(r.tanggal,range));
     const adReal=lb.reduce((t,r)=>t+(+r.real||0),0), adOO=lb.reduce((t,r)=>t+(+r.oo||0),0);
     const dlF=sum(dl,'followup'), dlC=sum(dl,'closing'), dlO=sum(dl,'omzet');
@@ -11500,7 +11510,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
   const DER={
     adv:t=>{t.pr=pc(t.re,t.oo);t.cpl=t.re>0?t.sp/t.re:null;t.roas=rt(t.om,t.sp);},
     cs:t=>{t.pr=pc(t.re,t.oo);t.rate=pc(t.cl,t.re);t.ptf=(t.cl>0&&(t.tf+t.cod)>0)?t.tf/t.cl*100:null;t.aov=t.cl>0?t.om/t.cl:null;},
-    crm:t=>{t.bc=t.d0+t.d1+t.d7+t.d14;t.cb=pc(t.closing,t.bc);t.ro=pc(t.closing,t.d1);t.ptf=(t.closing>0&&(t.tf+t.cod)>0)?t.tf/t.closing*100:null;t.aov=t.closing>0?t.omzet/t.closing:null;},
+    crm:t=>{t.bc=t.d0+t.d1+t.d7+t.d14+t.d21;t.cb=pc(t.closing,t.bc);t.ro=pc(t.closing,t.d1);t.ptf=(t.closing>0&&(t.tf+t.cod)>0)?t.tf/t.closing*100:null;t.aov=t.closing>0?t.omzet/t.closing:null;},
     dl:t=>{t.cr=pc(t.closing,t.followup);},
     day:t=>{t.roas=rt(t.om,t.sp);},
     acc:t=>{t.sh=t.sp>0?100:null;}
@@ -11585,11 +11595,11 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
   function crm(b,x,rg){
     const kp=X().kpiOf(b);
     const g=(arr,keys)=>{ const m={}; rows(arr,b,rg).forEach(r=>{ const o=m[r.crm||r.cs]=m[r.crm||r.cs]||{n:r.crm||r.cs,days:new Set()}; o.days.add(r.tanggal); keys.forEach(k=>o[k]=(o[k]||0)+(+r[k]||0)); }); return Object.values(m).map(o=>({...o,h:o.days.size})); };
-    const c=g(CRM_DATA,['d0','d1','d7','d14','closing','omzet','potensial','tf','cod']).map(o=>{ const bc=o.d0+o.d1+o.d7+o.d14; return {...o,bc,cb:pc(o.closing,bc),ro:pc(o.closing,o.d1),ptf:(o.closing>0&&(o.tf+o.cod)>0)?o.tf/o.closing*100:null,aov:o.closing>0?o.omzet/o.closing:null}; });
+    const c=g(CRM_DATA,['d0','d1','d7','d14','d21','closing','omzet','potensial','tf','cod']).map(o=>{ const bc=o.d0+o.d1+o.d7+o.d14+o.d21; return {...o,bc,cb:pc(o.closing,bc),ro:pc(o.closing,o.d1),ptf:(o.closing>0&&(o.tf+o.cod)>0)?o.tf/o.closing*100:null,aov:o.closing>0?o.omzet/o.closing:null}; });
     const f=g(CSDL_DATA,['followup','closing','omzet']).map(o=>({...o,cr:pc(o.closing,o.followup)}));
     return '<div class="br-kpis" style="margin-top:14px">'+K('Total Broadcast',num(x.bc))+K('Closing CRM',num(x.cClosing))+K('Omzet CRM',rupiah(x.cOmzet))+K('Potensial',num(x.cPot))+K('Follow-up DL',num(x.dlF))+K('Closing DL',num(x.dlC))+K('Omzet DL',rupiah(x.dlO))+'</div>'
       +'<div class="bx-g" style="grid-template-columns:1fr"><div class="card chart-card"><div class="panel-title">Detail per CRM</div><div class="panel-desc">Repeat Order = Closing ÷ Broadcast D1 (target '+(kp.crmRo==null?'belum diatur':String(kp.crmRo).replace('.',',')+'%')+'), % TF = Closing TF ÷ Closing. Hijau bila mencapai target brand. Klik judul kolom untuk mengurutkan.</div>'
-      +tbl('crm',[{k:'n',l:'CRM'},{k:'h',l:'Hari',s:1},{k:'d0',l:'D0',s:1,f:r=>num(r.d0)},{k:'d1',l:'D1',s:1,f:r=>num(r.d1)},{k:'d7',l:'D7',s:1,f:r=>num(r.d7)},{k:'d14',l:'D14',s:1,f:r=>num(r.d14)},{k:'closing',l:'Closing',s:1,f:r=>num(r.closing)},{k:'cb',l:'Closing / BC',s:1,f:r=>pctFmt(r.cb)},{k:'ro',l:'Repeat Order',s:1,f:r=>cc(r.ro,kp.crmRo)},{k:'ptf',l:'% TF',s:1,f:r=>cc(r.ptf,kp.crmTf)},{k:'omzet',l:'Omzet',s:1,f:r=>rupiah(r.omzet)},{k:'aov',l:'Omzet / Closing',s:1,f:r=>r.aov?rupiah(r.aov):'-'},{k:'potensial',l:'Potensial',s:1,f:r=>num(r.potensial)}],c)+'</div>'
+      +tbl('crm',[{k:'n',l:'CRM'},{k:'h',l:'Hari',s:1},{k:'d0',l:'D0',s:1,f:r=>num(r.d0)},{k:'d1',l:'D1',s:1,f:r=>num(r.d1)},{k:'d7',l:'D7',s:1,f:r=>num(r.d7)},{k:'d14',l:'D14',s:1,f:r=>num(r.d14)},{k:'d21',l:'D21',s:1,f:r=>num(r.d21)},{k:'closing',l:'Closing',s:1,f:r=>num(r.closing)},{k:'cb',l:'Closing / BC',s:1,f:r=>pctFmt(r.cb)},{k:'ro',l:'Repeat Order',s:1,f:r=>cc(r.ro,kp.crmRo)},{k:'ptf',l:'% TF',s:1,f:r=>cc(r.ptf,kp.crmTf)},{k:'omzet',l:'Omzet',s:1,f:r=>rupiah(r.omzet)},{k:'aov',l:'Omzet / Closing',s:1,f:r=>r.aov?rupiah(r.aov):'-'},{k:'potensial',l:'Potensial',s:1,f:r=>num(r.potensial)}],c)+'</div>'
       +'<div class="card chart-card"><div class="panel-title">Detail CS DL</div><div class="panel-desc">Closing rate hijau bila mencapai target '+(kp.csdlCr==null?'belum diatur':String(kp.csdlCr).replace('.',',')+'%')+'.</div>'+tbl('dl',[{k:'n',l:'CS DL'},{k:'h',l:'Hari',s:1},{k:'followup',l:'Follow-up',s:1,f:r=>num(r.followup)},{k:'closing',l:'Closing',s:1,f:r=>num(r.closing)},{k:'cr',l:'Closing Rate',s:1,f:r=>cc(r.cr,kp.csdlCr)},{k:'omzet',l:'Omzet',s:1,f:r=>rupiah(r.omzet)}],f)+'</div></div>';
   }
 
@@ -12046,8 +12056,8 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
 
   function enhance(){
     const ov=document.getElementById('modalOverlay'); if(!ov) return;
-    const m=ov.querySelector('.report-modal'); if(!m||m.dataset.rpt) return;
-    m.dataset.rpt='1'; m._counts=[];
+    const m=ov.querySelector('.report-modal'); if(!m||m.dataset.rptReady) return;
+    m.dataset.rptReady='1'; m._counts=[];
 
     m.querySelectorAll('#reportModeTabs .period-btn').forEach((t,i)=>t.insertAdjacentHTML('beforeend','<kbd>'+(i+1)+'</kbd>'));
 
