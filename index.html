@@ -3974,7 +3974,7 @@ function render(){
     const _cs=CS_DATA.filter(x=>csRowInRange(x.tanggal,range)), _cr=CRM_DATA.filter(x=>csRowInRange(x.tanggal,range));
     const _sum=(arr,k)=>arr.reduce((t,x)=>t+(Number(x[k])||0),0);
     const _dl=CSDL_DATA.filter(x=>csRowInRange(x.tanggal,range)), _od=_sum(_dl,'omzet');
-    const _oc=_sum(_cs,'omzet'), _or=_sum(_cr,'omzet'), _cl=_sum(_cs,'hasilClosing')+_sum(_cr,'closing');
+    const _oc=_sum(_cs,'omzet'), _or=_sum(_cr,'omzet'), _cl=_sum(_cs,'hasilClosing')+_sum(_cr,'closing')+_sum(_dl,'closing');
     const _rx=o=> totalSpend>0 ? (o/totalSpend).toFixed(2).replace('.',',')+'x' : '-';
     const _warn=o=> (totalSpend>0 && o/totalSpend<ROAS_GABUNGAN_KPI) ? ' · ⚠ di bawah KPI '+ROAS_GABUNGAN_KPI.toFixed(1)+'x' : (totalSpend>0 ? ' · ✓ ≥ KPI '+ROAS_GABUNGAN_KPI.toFixed(1)+'x' : '');
     const _set=(id,h)=>{ const e=document.getElementById(id); if(e) e.innerHTML=h; };
@@ -4062,9 +4062,9 @@ function render(){
     const pBA=advRows.reduce((t,r)=>t+advBudgetAllAccounts(r.adv,_pr),0);
     const pCpl=pLR>0?pBA/pLR:0;
     const pcs=CS_DATA.filter(x=>csRowInRange(x.tanggal,_pr)), pcr=CRM_DATA.filter(x=>csRowInRange(x.tanggal,_pr)), pdl=CSDL_DATA.filter(x=>csRowInRange(x.tanggal,_pr));
-    const pOc=_sum(pcs,'omzet'), pOr=_sum(pcr,'omzet'), pOd=_sum(pdl,'omzet'), pCl=_sum(pcs,'hasilClosing')+_sum(pcr,'closing');
+    const pOc=_sum(pcs,'omzet'), pOr=_sum(pcr,'omzet'), pOd=_sum(pdl,'omzet'), pCl=_sum(pcs,'hasilClosing')+_sum(pcr,'closing')+_sum(pdl,'closing');
     const cs=CS_DATA.filter(x=>csRowInRange(x.tanggal,range)), cr=CRM_DATA.filter(x=>csRowInRange(x.tanggal,range)), dl=CSDL_DATA.filter(x=>csRowInRange(x.tanggal,range));
-    const cOc=_sum(cs,'omzet'), cOr=_sum(cr,'omzet'), cOd=_sum(dl,'omzet'), cCl=_sum(cs,'hasilClosing')+_sum(cr,'closing');
+    const cOc=_sum(cs,'omzet'), cOr=_sum(cr,'omzet'), cOd=_sum(dl,'omzet'), cCl=_sum(cs,'hasilClosing')+_sum(cr,'closing')+_sum(dl,'closing');
     const roas=(o,sp)=>sp>0?o/sp:0, cpc=(sp,c)=>c>0?sp/c:0;
     const vs='<span class="vs">vs periode lalu</span>';
     const ppBadge=(c,p)=>{ if(!(totalLeadsOO>0)||!(pLO>0)) return ''; const d=c-p; if(Math.abs(d)<0.05) return '<span class="delta-badge flat">▬ 0 pp</span>';
@@ -11037,7 +11037,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
       +'<div class="br-hr">'+(hasSp?'<span class="lbl">ROAS Total</span>'+badge(tot,x.spend):'')
       +(unassigned?'':'<button class="br-ico" data-open="'+n+'" title="Atur tim &amp; akun" aria-label="Atur tim dan akun">⚙</button><button class="br-ico danger" data-del="'+n+'" title="Hapus brand" aria-label="Hapus brand">✕</button>')
       +'<span class="br-chev">▼</span></div></div><div class="br-body">';
-    h+='<div class="br-hero">'+KT('Spend + PPN',unassigned?'-':money(x.spend),'hero')+KT('Total Omzet',money(tot),'hero')+KT('ROAS Total',hasSp?badge(tot,x.spend):'-','hero')+KT('Cost / Closing',(x.closing>0&&!unassigned)?rupiah(x.spend/x.closing):'-','hero')+'</div>';
+    h+='<div class="br-hero">'+KT('Spend + PPN',unassigned?'-':money(x.spend),'hero')+KT('Total Omzet',money(tot),'hero')+KT('ROAS Total',hasSp?badge(tot,x.spend):'-','hero')+KT('Cost / Closing',(x.closing+x.cClosing+x.dlC>0&&!unassigned)?rupiah(x.spend/(x.closing+x.cClosing+x.dlC)):'-','hero')+'</div>';
     if(!unassigned) h+='<div class="br-team">'+team('advertisers','Advertiser')+team('cs','CS')+team('crm','CRM')+'</div>';
     h+='<div class="br-tabs" role="tablist"><button class="br-tab'+(tab==='cs'?' on':'')+'" data-tab="cs" data-bn="'+n+'">Iklan &amp; CS</button><button class="br-tab'+(tab==='crm'?' on':'')+'" data-tab="crm" data-bn="'+n+'">CRM</button></div>'
       +'<div class="br-pane'+(tab==='cs'?' on':'')+'" data-pane="cs"><div class="br-kpis">'
@@ -11069,7 +11069,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
     if(sm){
       if(!BR.length){ sm.innerHTML=''; }
       else {
-        const rows=BR.map(b=>{ const x=stats(b), tot=x.omzet+x.cOmzet+x.dlO, cl=x.closing+x.cClosing;
+        const rows=BR.map(b=>{ const x=stats(b), tot=x.omzet+x.cOmzet+x.dlO, cl=x.closing+x.cClosing+x.dlC;
           return {n:b.name,kp:kpiOf(b),tf:x.tf,cod:x.cod,cc:x.closing,ctf:x.cTf,ccod:x.cCod,ccl:x.cClosing,pctfc:(x.cClosing>0&&(x.cTf>0||x.cCod>0))?x.cTf/x.cClosing*100:-1,vm:x.vmap,ptf:(x.closing>0&&(x.tf>0||x.cod>0))?x.tf/x.closing*100:-1,sp:x.spend,oc:x.omzet,or:x.cOmzet,od:x.dlO,tot,cl,rcs:x.spend>0?x.omzet/x.spend:-1,rt:x.spend>0?tot/x.spend:-1,cpc:(x.spend>0&&cl>0)?x.spend/cl:-1}; });
         const T=rows.reduce((t,r)=>{ Object.keys(r.vm||{}).forEach(k=>{ t.vm[k]=(t.vm[k]||0)+r.vm[k]; }); return {sp:t.sp+r.sp,oc:t.oc+r.oc,or:t.or+r.or,od:t.od+r.od,cl:t.cl+r.cl,tf:t.tf+r.tf,cod:t.cod+r.cod,cc:t.cc+r.cc,ctf:t.ctf+r.ctf,ccod:t.ccod+r.ccod,ccl:t.ccl+r.ccl,vm:t.vm}; },{sp:0,oc:0,or:0,od:0,cl:0,tf:0,cod:0,cc:0,ctf:0,ccod:0,ccl:0,vm:{}});
         const loose=stats({name:null,accounts:[]});
@@ -11084,7 +11084,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
           +rows.map(r=>tr(r,'<div class="bn">'+av(r.n,'xs')+E(r.n)+(r.n===best?' <span class="br-best">ROAS terbaik</span>':'')+'</div>',true,'')).join('')
           +(loose.n>0?tr({sp:0,oc:loose.omzet,or:loose.cOmzet,od:loose.dlO,tot:loose.omzet+loose.cOmzet+loose.dlO,cl:0,tf:loose.tf,cod:loose.cod,cc:loose.closing,ctf:loose.cTf,ccod:loose.cCod,ccl:loose.cClosing,vm:loose.vmap},'<div class="bn">'+av('Tanpa Brand','xs')+'Tanpa Brand</div>',false,''):'')
           +tr({sp:T.sp,oc:T.oc,or:T.or,od:T.od,tot:T.oc+T.or+T.od,cl:T.cl,tf:T.tf,cod:T.cod,cc:T.cc,ctf:T.ctf,ccod:T.ccod,ccl:T.ccl,vm:T.vm},'Total semua brand',true,'tot')
-          +'</tbody></table></div><div class="muted-note" style="margin-top:8px;">Cost / Closing memakai total closing CS + CRM. % TF CS = Closing TF ÷ Closing CS, % TF CRM = Closing TF ÷ Closing CRM (sisanya COD). Rasio Varian = porsi tiap varian dari total botol terjual. Keduanya hanya dari data yang diisi di form Input CS. Baris Total hanya menjumlah brand bernama; "Tanpa Brand" tidak punya spend karena belum terhubung ke advertiser brand.</div></div>';
+          +'</tbody></table></div><div class="muted-note" style="margin-top:8px;">Cost / Closing memakai total closing CS + CRM + CS DL. % TF CS = Closing TF ÷ Closing CS, % TF CRM = Closing TF ÷ Closing CRM (sisanya COD). Rasio Varian = porsi tiap varian dari total botol terjual. Keduanya hanya dari data yang diisi di form Input CS. Baris Total hanya menjumlah brand bernama; "Tanpa Brand" tidak punya spend karena belum terhubung ke advertiser brand.</div></div>';
       }
     }
     let h=BR.length?'<div class="br-tools"><input id="brFind" class="br-find" type="search" placeholder="Cari brand..." value="'+E(QUERY)+'" aria-label="Cari brand"><div><button class="br-lnk" data-foldall="1">Ciutkan semua</button><button class="br-lnk" data-foldall="0">Buka semua</button></div></div>'+BR.map(b=>card(b)).join(''):'<div class="br-empty">Belum ada brand. Tambahkan di atas, lalu atur advertiser, CS, dan CRM-nya (akun iklan mengikuti advertiser).</div>';
@@ -11118,7 +11118,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
     const rx=(o,sp)=>sp>0?(o/sp).toFixed(2)+'x':'-';
     let anyDl=false;
     const block=(x,kp)=>{ kp=kp||kpiOf(null);
-      const tot=x.omzet+x.cOmzet+x.dlO, cl=x.closing+x.cClosing, has=x.spend>0, r=reportState;
+      const tot=x.omzet+x.cOmzet+x.dlO, cl=x.closing+x.cClosing+x.dlC, has=x.spend>0, r=reportState;
       if(r.showBrSpend)     L.push('   Spend + PPN    : '+rupiah(x.spend));
       if(r.showBrOmzetCs)   L.push('   Omzet CS       : '+rupiah(x.omzet));
       if(r.showBrOmzetCrm)  L.push('   Omzet CRM      : '+rupiah(x.cOmzet));
@@ -11311,7 +11311,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
         const cs=CS_DATA.filter(x=>csRowInRange(x.tanggal,range)), cr=CRM_DATA.filter(x=>csRowInRange(x.tanggal,range));
         const sum=(a,k)=>a.reduce((t,x)=>t+(Number(x[k])||0),0);
         const dlr=CSDL_DATA.filter(x=>csRowInRange(x.tanggal,range)), od=sum(dlr,'omzet');
-        const oc=sum(cs,'omzet'), orr=sum(cr,'omzet'), cl=sum(cs,'hasilClosing')+sum(cr,'closing');
+        const oc=sum(cs,'omzet'), orr=sum(cr,'omzet'), cl=sum(cs,'hasilClosing')+sum(cr,'closing')+sum(dlr,'closing');
         const rx=(o,neutral)=> spend>0 ? '<span'+(neutral?'':' style="color:'+(o/spend<ROAS_GABUNGAN_KPI?'var(--bad)':'var(--good)')+';"')+'>'+(o/spend).toFixed(2).replace('.',',')+'x</span>' : '-';
         const title=FB?('Brand: '+E(FB)):'Semua brand';
         let html='<div id="ovRoasTotal" style="margin-top:16px;"><div class="panel-title" style="font-size:13px;">ROAS Gabungan (CS + CRM + CS DL) — '+title+'</div><div class="panel-desc">ROAS Gabungan = (Omzet CS + CRM + CS DL) ÷ Spend + PPN. Merah bila di bawah KPI '+ROAS_GABUNGAN_KPI.toFixed(1)+'x. Ikut filter tanggal dan Brand.</div><div class="br-kpis">'
@@ -11484,7 +11484,7 @@ syncGlobalFilterbarVisibility(document.querySelector('.navbtn.active')?.dataset.
     Object.values(X().LB).forEach(r=>{ const p=pos[r.tanggal]; if(p!=null&&r.brand===b.name&&csRowInRange(r.tanggal,rg)) D.ad[p]+=+r.real||0; });
     return D;
   }
-  const derive=x=>{ const tot=x.omzet+x.cOmzet+x.dlO, cl=x.closing+x.cClosing; return {tot,cl,roas:rt(tot,x.spend),roasCs:rt(x.omzet,x.spend),cpc:(x.spend>0&&cl>0)?x.spend/cl:null,cpl:(x.budget>0&&x.adReal>0)?x.budget/x.adReal:null,rate:pc(x.closing,x.real),pReal:pc(x.real,x.oo)}; };
+  const derive=x=>{ const tot=x.omzet+x.cOmzet+x.dlO, cl=x.closing+x.cClosing+x.dlC; return {tot,cl,roas:rt(tot,x.spend),roasCs:rt(x.omzet,x.spend),cpc:(x.spend>0&&cl>0)?x.spend/cl:null,cpl:(x.budget>0&&x.adReal>0)?x.budget/x.adReal:null,rate:pc(x.closing,x.real),pReal:pc(x.real,x.oo)}; };
   const dl=(c,p,inv)=> typeof deltaBadge==='function'? deltaBadge(c||0,p||0,inv):'';
   V.cmp='prev';
   const cmpRange=rg=>{ if(V.cmp!=='mom') return getPrevRange(rg); const s=new Date(rg[0]),e=new Date(rg[1]); s.setMonth(s.getMonth()-1); e.setMonth(e.getMonth()-1); return [s,e]; };
